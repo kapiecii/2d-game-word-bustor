@@ -22,7 +22,7 @@ const BOSS_PATTERNS = {
 };
 
 export class Boss {
-  constructor(def) {
+  constructor(def, scaling = {}) {
     this.id = def.id || 'forest_guardian';
     this.name = def.name || 'Forest Guardian';
     this.x = def.x;
@@ -32,10 +32,16 @@ export class Boss {
     this.arenaLeft = def.arenaLeft;
     this.arenaRight = def.arenaRight;
 
-    this.maxHp = def.hp || 12;
+    const bossHpMult = scaling.bossHpMult || 1;
+    this.speedMult = scaling.enemySpeedMult || 1;
+    this.bulletSpeedMult = scaling.bulletSpeedMult || 1;
+
+    this.maxHp = Math.max(10, Math.round((def.hp || 12) * bossHpMult));
     this.hp = this.maxHp;
     this.alive = true;
     this.active = false;
+    this.enraged = false;
+    this.enrageAnnounced = false;
 
     this.vx = 0;
     this.vy = 0;
@@ -69,6 +75,18 @@ export class Boss {
     this.animTimer += dt;
     if (this.hitFlash > 0) this.hitFlash = Math.max(0, this.hitFlash - dt);
 
+    // Announce boss pinch / enraged mode once at <= 50% HP
+    if (this.enraged && !this.enrageAnnounced) {
+      this.enrageAnnounced = true;
+      onInstruction({
+        text: 'Watch out! The boss is faster!',
+        jp: '気をつけて！ボスが本気になって速くなった！',
+      });
+    }
+
+    const tempo = (this.enraged ? 1.28 : 1.0) * this.speedMult;
+    const bSpd = (this.enraged ? 1.2 : 1.0) * this.bulletSpeedMult;
+
     this.facing = player.x + player.w / 2 < this.x + this.w / 2 ? -1 : 1;
     this.actionTimer -= dt;
 
@@ -82,7 +100,7 @@ export class Boss {
         this.startAttack(next, player, onInstruction);
       }
     } else if (this.actionState === 'approach') {
-      this.vx = this.facing * 145;
+      this.vx = this.facing * 145 * tempo;
       if (this.actionTimer <= 0) {
         this.enterIdle(1.0);
       }
@@ -101,7 +119,7 @@ export class Boss {
         this.shotsFired = 1;
         const bx = this.facing < 0 ? this.x - 10 : this.x + this.w + 4;
         const by = this.y + this.h - 24;
-        spawnEnemyBullet(bx, by, this.facing * 300, 0, true);
+        spawnEnemyBullet(bx, by, this.facing * 300 * bSpd, 0, true);
       }
       if (this.actionTimer <= 0) {
         this.enterIdle(1.15);
@@ -111,11 +129,11 @@ export class Boss {
       if (this.shotsFired === 0 && this.actionTimer <= 1.05) {
         this.shotsFired = 1;
         const bx = this.facing < 0 ? this.x - 10 : this.x + this.w + 4;
-        spawnEnemyBullet(bx, this.y + this.h - 24, this.facing * 310, 0, true);
+        spawnEnemyBullet(bx, this.y + this.h - 24, this.facing * 310 * bSpd, 0, true);
       } else if (this.shotsFired === 1 && this.actionTimer <= 0.55) {
         this.shotsFired = 2;
         const bx = this.facing < 0 ? this.x - 10 : this.x + this.w + 4;
-        spawnEnemyBullet(bx, this.y + this.h - 24, this.facing * 310, 0, true);
+        spawnEnemyBullet(bx, this.y + this.h - 24, this.facing * 310 * bSpd, 0, true);
       }
       if (this.actionTimer <= 0) {
         this.enterIdle(1.15);
@@ -126,8 +144,8 @@ export class Boss {
         this.shotsFired = 1;
         const bx = this.facing < 0 ? this.x - 10 : this.x + this.w + 4;
         const by = this.y + this.h - 32;
-        spawnEnemyBullet(bx, by, this.facing * 290, 0, true);
-        spawnEnemyBullet(bx, by - 12, this.facing * 260, -110, true);
+        spawnEnemyBullet(bx, by, this.facing * 290 * bSpd, 0, true);
+        spawnEnemyBullet(bx, by - 12, this.facing * 260 * bSpd, -110 * bSpd, true);
       }
       if (this.actionTimer <= 0) {
         this.enterIdle(1.2);
@@ -138,14 +156,14 @@ export class Boss {
       this.y += (targetY - this.y) * Math.min(1, dt * 5);
       this.vy = 0;
       const targetX = player.x;
-      this.vx = Math.sign(targetX - this.x) * 190;
+      this.vx = Math.sign(targetX - this.x) * 190 * tempo;
 
       if (this.shotsFired === 0 && this.actionTimer <= 1.2) {
         this.shotsFired = 1;
-        spawnEnemyBullet(this.x + this.w / 2, this.y + this.h, 0, 290, true);
+        spawnEnemyBullet(this.x + this.w / 2, this.y + this.h, 0, 290 * bSpd, true);
       } else if (this.shotsFired === 1 && this.actionTimer <= 0.55) {
         this.shotsFired = 2;
-        spawnEnemyBullet(this.x + this.w / 2, this.y + this.h, 0, 290, true);
+        spawnEnemyBullet(this.x + this.w / 2, this.y + this.h, 0, 290 * bSpd, true);
       }
       if (this.actionTimer <= 0) {
         this.enterIdle(1.1);
@@ -195,13 +213,15 @@ export class Boss {
 
   enterIdle(duration) {
     this.actionState = 'idle';
-    this.actionTimer = duration;
+    const mult = (this.enraged ? 0.72 : 1.0) / Math.max(0.9, this.speedMult);
+    this.actionTimer = Math.max(0.45, duration * mult);
     this.vx = 0;
   }
 
   startAttack(type, player, onInstruction) {
     this.actionState = type;
     this.shotsFired = 0;
+    const tempo = (this.enraged ? 1.25 : 1.0) * this.speedMult;
 
     if (type === 'shoot') {
       this.actionTimer = 1.4;
@@ -224,14 +244,14 @@ export class Boss {
       });
     } else if (type === 'dash') {
       this.actionTimer = 1.25;
-      this.vx = this.facing * 290;
+      this.vx = this.facing * 290 * tempo;
       onInstruction({
         text: 'Jump over the boss!',
         jp: '突進してくるボスを飛びこえて！',
       });
     } else if (type === 'swoop') {
       this.actionTimer = 1.25;
-      this.vx = this.facing * 265;
+      this.vx = this.facing * 265 * tempo;
       onInstruction({
         text: 'Watch out! Move away!',
         jp: '気をつけて！離れよう！',
@@ -239,7 +259,7 @@ export class Boss {
     } else if (type === 'jump' || type === 'big_jump') {
       this.actionTimer = 1.2;
       this.vy = type === 'big_jump' ? -670 : -560;
-      this.vx = this.facing * 175;
+      this.vx = this.facing * 175 * tempo;
       this.onGround = false;
       const moveAwayText = player.x < this.x ? 'Move left!' : 'Move right!';
       const moveAwayJp = player.x < this.x ? '左に移動して！' : '右に移動して！';
@@ -274,6 +294,9 @@ export class Boss {
     if (!this.alive || !this.active) return false;
     this.hp = Math.max(0, this.hp - amount);
     this.hitFlash = 0.14;
+    if (this.hp > 0 && this.hp <= this.maxHp * 0.5) {
+      this.enraged = true;
+    }
     if (this.hp <= 0) {
       this.alive = false;
       return true;
@@ -286,7 +309,19 @@ export class Boss {
     const sx = Math.floor(this.x - cameraX);
     const sy = Math.floor(this.y);
 
-    const frame = Math.floor(this.animTimer * 4) % 2;
+    // Enraged glowing aura when HP <= 50%
+    if (this.enraged) {
+      const pulse = 52 + Math.sin(this.animTimer * 16) * 6;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 77, 109, 0.72)';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(sx + this.w / 2, sy + this.h / 2, pulse, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    const frame = Math.floor(this.animTimer * (this.enraged ? 7 : 4)) % 2;
     const sprite = getBossSprite(this.id, frame, this.facing > 0, 6);
 
     ctx.save();
@@ -298,7 +333,7 @@ export class Boss {
 
     // Boss HP bar above boss
     if (this.active) {
-      const barW = 116;
+      const barW = 128;
       const barH = 10;
       const bx = sx + Math.floor((this.w - barW) / 2);
       const by = sy - 22;
@@ -306,13 +341,14 @@ export class Boss {
       ctx.fillRect(bx - 2, by - 2, barW + 4, barH + 4);
       ctx.fillStyle = '#3a4663';
       ctx.fillRect(bx, by, barW, barH);
-      ctx.fillStyle = '#f24b59';
+      ctx.fillStyle = this.enraged ? '#ff6d00' : '#f24b59';
       ctx.fillRect(bx, by, Math.floor(barW * (this.hp / this.maxHp)), barH);
 
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = this.enraged ? '#ffd24c' : '#ffffff';
       ctx.font = 'bold 11px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(this.name.toUpperCase(), bx + barW / 2, by - 6);
+      const title = this.enraged ? `${this.name.toUpperCase()} 🔥` : this.name.toUpperCase();
+      ctx.fillText(title, bx + barW / 2, by - 6);
     }
   }
 }

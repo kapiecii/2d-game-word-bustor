@@ -1,3 +1,4 @@
+import { DIFFICULTY_MODES } from './config.js';
 import { InputManager } from './core/input.js';
 import { SpeechManager } from './core/speech.js';
 import { AudioManager } from './core/audio.js';
@@ -153,6 +154,13 @@ const hud = new HudController({
     hud.syncSettingsUI(storage.getSettings());
     if (enabled) speech.speak('Voice on!', 3);
   },
+  onChangeDifficulty(difficulty) {
+    if (!DIFFICULTY_MODES[difficulty]) return;
+    storage.updateSettings({ difficulty });
+    hud.syncSettingsUI(storage.getSettings());
+    audio.coin();
+    speech.speak(`${DIFFICULTY_MODES[difficulty].label} mode!`, 3);
+  },
 });
 
 const game = new Game({
@@ -163,7 +171,9 @@ const game = new Game({
   hud,
   onPauseToggle: () => togglePause(),
   onStageClear: ({ stageId, stageName, score, elapsed, coins }) => {
-    const earnedCoins = coins + 3; // Stage coins + 3 clear bonus coins
+    const diffId = storage.getSettings().difficulty || 'normal';
+    const diffMode = DIFFICULTY_MODES[diffId] || DIFFICULTY_MODES.normal;
+    const earnedCoins = coins + diffMode.clearCoinBonus;
     storage.addCoins(earnedCoins);
     const nextStageId = getNextPlayableStageId(stageId);
     const newlyUnlocked = storage.recordStageClear(stageId, score, nextStageId);
@@ -192,10 +202,11 @@ function launchStage(stageId) {
   currentStageId = stageId;
   screenState = 'play';
   const equipped = storage.getEquipped();
+  const difficulty = storage.getSettings().difficulty || 'normal';
   hud.selectCharCard(storage.getCharacter(), equipped);
   hud.showScreen('play');
   audio.ensureContext();
-  game.startStage(stageData, storage.getCharacter(), storage.getHighScore(stageId), equipped);
+  game.startStage(stageData, storage.getCharacter(), storage.getHighScore(stageId), equipped, difficulty);
 }
 
 function togglePause() {

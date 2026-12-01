@@ -160,6 +160,9 @@ export class HudController {
     this.btnSpeedNormal.addEventListener('click', () => this.handlers.onChangeSpeed('normal'));
     this.btnVoiceOn.addEventListener('click', () => this.handlers.onChangeVoice(true));
     this.btnVoiceOff.addEventListener('click', () => this.handlers.onChangeVoice(false));
+    document.querySelectorAll('.diff-btn').forEach((btn) => {
+      btn.addEventListener('click', () => this.handlers.onChangeDifficulty(btn.dataset.diff));
+    });
 
     document.getElementById('btn-resume').addEventListener('click', () => this.handlers.onResume());
     document.getElementById('btn-restart').addEventListener('click', () => this.handlers.onRestart());
@@ -203,6 +206,10 @@ export class HudController {
     this.btnSpeedNormal.classList.toggle('active', settings.voiceSpeed !== 'slow');
     this.btnVoiceOn.classList.toggle('active', settings.voiceEnabled);
     this.btnVoiceOff.classList.toggle('active', !settings.voiceEnabled);
+    const diff = settings.difficulty || 'normal';
+    document.querySelectorAll('.diff-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.diff === diff);
+    });
   }
 
   showScreen(name) {

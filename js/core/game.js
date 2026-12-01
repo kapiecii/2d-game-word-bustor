@@ -1,4 +1,4 @@
-import { CONFIG } from '../config.js';
+import { CONFIG, getStageScaling } from '../config.js';
 import { drawWorldBackground } from '../render/background.js';
 import { Player } from '../entities/player.js';
 import { Buddy } from '../entities/buddy.js';
@@ -50,12 +50,13 @@ export class Game {
     this.bossArenaLocked = false;
   }
 
-  startStage(stageData, charType, highScore = 0, equipped = {}) {
+  startStage(stageData, charType, highScore = 0, equipped = {}, difficulty = 'normal') {
     this.stop();
     this.resetRuntimeState();
 
     this.stage = stageData;
     this.highScore = highScore;
+    const scaling = getStageScaling(stageData.world, difficulty);
 
     this.player = new Player(
       stageData.startX || 60,
@@ -65,10 +66,15 @@ export class Game {
     );
     this.buddy = new Buddy(this.player.x - 42, this.player.y - 36);
     this.objects = (stageData.objects || []).map((o) => ({ ...o }));
-    this.enemies = (stageData.enemies || []).map((e) => new Enemy(e));
-    this.boss = stageData.boss ? new Boss(stageData.boss) : null;
+    this.enemies = (stageData.enemies || []).map((e) => new Enemy(e, scaling));
+    this.boss = stageData.boss ? new Boss(stageData.boss, scaling) : null;
 
-    this.missionManager = new MissionManager(stageData.missions || [], {
+    const scaledMissions = (stageData.missions || []).map((m) => ({
+      ...m,
+      timeLimit: m.timeLimit ? Math.max(12, Math.round(m.timeLimit * scaling.timeMult)) : 0,
+    }));
+
+    this.missionManager = new MissionManager(scaledMissions, {
       onSpeak: (text, priority) => this.speech.speak(text, priority),
       onMissionStart: (mission) => this.handleMissionStart(mission),
       onMissionSuccess: (mission, praise) => this.handleMissionSuccess(mission, praise),

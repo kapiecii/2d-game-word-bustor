@@ -286,6 +286,17 @@
   margin-top: 18px;
 }
 
+.difficulty-select-section {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.diff-group {
+  justify-content: center;
+}
+
 .section-label {
   font-size: 12px;
   font-weight: 800;

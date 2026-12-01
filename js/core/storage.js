@@ -15,6 +15,7 @@ const DEFAULT_SAVE = {
   settings: {
     voiceEnabled: true,
     voiceSpeed: 'normal',
+    difficulty: 'normal',
   },
 };
 
@@ -85,9 +86,13 @@ export class StorageManager {
     };
 
     const rawSet = parsed.settings && typeof parsed.settings === 'object' ? parsed.settings : {};
+    const validDiff = ['easy', 'normal', 'hard'].includes(rawSet.difficulty)
+      ? rawSet.difficulty
+      : DEFAULT_SAVE.settings.difficulty;
     const settings = {
       voiceEnabled: typeof rawSet.voiceEnabled === 'boolean' ? rawSet.voiceEnabled : DEFAULT_SAVE.settings.voiceEnabled,
       voiceSpeed: rawSet.voiceSpeed === 'slow' ? 'slow' : 'normal',
+      difficulty: validDiff,
     };
 
     return {
