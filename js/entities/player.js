@@ -91,7 +91,9 @@ export class Player {
     }
 
     const hasFastCharge =
-      this.equipped.weapon === 'weapon_charge' || this.equipped.weapon === 'weapon_nova';
+      this.equipped.weapon === 'weapon_charge' ||
+      this.equipped.weapon === 'weapon_nova' ||
+      this.equipped.weapon === 'weapon_rainbow';
     const chargeReadyTime = hasFastCharge
       ? CONFIG.CHARGE_READY_TIME * 0.55
       : CONFIG.CHARGE_READY_TIME;
@@ -144,7 +146,9 @@ export class Player {
     const sy = Math.floor(this.y);
 
     const hasFastCharge =
-      this.equipped.weapon === 'weapon_charge' || this.equipped.weapon === 'weapon_nova';
+      this.equipped.weapon === 'weapon_charge' ||
+      this.equipped.weapon === 'weapon_nova' ||
+      this.equipped.weapon === 'weapon_rainbow';
     const chargeReadyTime = hasFastCharge
       ? CONFIG.CHARGE_READY_TIME * 0.55
       : CONFIG.CHARGE_READY_TIME;

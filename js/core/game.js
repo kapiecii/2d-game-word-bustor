@@ -196,10 +196,17 @@ export class Game {
       );
     }
 
-    // Update Bullets
+    // Update Bullets (pass alive targets for Homing Star)
+    const homingTargets = [];
+    for (const e of this.enemies) {
+      if (e.alive) homingTargets.push(e);
+    }
+    if (this.boss && this.boss.alive && this.boss.active) {
+      homingTargets.push(this.boss);
+    }
     for (const b of this.bullets) {
-      b.update(dt);
-      if (b.x < this.cameraX - 60 || b.x > this.cameraX + CONFIG.CANVAS_WIDTH + 60) {
+      b.update(dt, b.isPlayer ? homingTargets : []);
+      if (b.x < this.cameraX - 100 || b.x > this.cameraX + CONFIG.CANVAS_WIDTH + 100) {
         b.alive = false;
       }
     }
@@ -234,7 +241,7 @@ export class Game {
         ? 9
         : weapon === 'weapon_twin' || weapon === 'weapon_wave'
         ? 6
-        : weapon === 'weapon_rapid'
+        : weapon === 'weapon_rapid' || weapon === 'weapon_homing'
         ? 5
         : CONFIG.MAX_PLAYER_BULLETS;
 
@@ -243,7 +250,9 @@ export class Game {
     }
 
     const speed =
-      weapon === 'weapon_laser'
+      weapon === 'weapon_rainbow'
+        ? 920
+        : weapon === 'weapon_laser'
         ? 860
         : weapon === 'weapon_rapid'
         ? 720
@@ -251,7 +260,8 @@ export class Game {
     const vx = this.player.facing * speed;
 
     if (charged) {
-      const hyper = weapon === 'weapon_charge' || weapon === 'weapon_nova';
+      const hyper =
+        weapon === 'weapon_charge' || weapon === 'weapon_nova' || weapon === 'weapon_rainbow';
       const bw = hyper ? 38 : 28;
       const bx = this.player.facing > 0 ? this.player.x + this.player.w : this.player.x - bw;
       const by = this.player.y + (hyper ? 12 : 14);
@@ -278,6 +288,40 @@ export class Game {
           style: 'laser',
           piercing: true,
           damage: 2,
+        })
+      );
+    } else if (weapon === 'weapon_rainbow') {
+      const rbx = this.player.facing > 0 ? this.player.x + this.player.w : this.player.x - 52;
+      this.bullets.push(
+        new Bullet(rbx, by - 3, vx, 0, true, false, false, {
+          style: 'rainbow',
+          piercing: true,
+          damage: 3,
+        })
+      );
+    } else if (weapon === 'weapon_boomerang') {
+      this.bullets.push(
+        new Bullet(bx, by - 4, this.player.facing * 520, 0, true, false, false, {
+          style: 'boomerang',
+          piercing: true,
+          damage: 2,
+          life: 1.8,
+        })
+      );
+    } else if (weapon === 'weapon_homing') {
+      this.bullets.push(
+        new Bullet(bx, by - 4, this.player.facing * 450, 0, true, false, false, {
+          style: 'homing',
+          damage: 2,
+          life: 2.5,
+        })
+      );
+    } else if (weapon === 'weapon_fireball') {
+      this.bullets.push(
+        new Bullet(bx, by - 6, this.player.facing * 480, 0, true, false, false, {
+          style: 'fireball',
+          damage: 3,
+          life: 2.2,
         })
       );
     } else if (weapon === 'weapon_wave') {
@@ -458,6 +502,9 @@ export class Game {
           if (!b.piercing) b.alive = false;
 
           this.missionManager.onEnemyHit(enemy);
+          if (b.style === 'fireball') {
+            this.spawnBurst(b.x + b.w / 2, b.y + b.h / 2, '#ff6d00', 12);
+          }
           const defeated = enemy.takeDamage(b.damage);
           if (defeated) {
             this.score += CONFIG.SCORE_ENEMY;

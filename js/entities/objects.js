@@ -11,14 +11,28 @@ export class Bullet {
     this.isPlayer = isPlayer;
     this.charged = charged;
     this.hyper = hyper;
-    this.style = options.style || 'normal'; // 'normal' | 'laser' | 'wave' | 'bounce'
+    this.style = options.style || 'normal'; // 'normal' | 'laser' | 'wave' | 'bounce' | 'boomerang' | 'homing' | 'fireball' | 'rainbow'
     this.piercing = Boolean(options.piercing || charged);
     this.wavePhase = options.wavePhase || 0;
+    this.initialDir = Math.sign(vx) || 1;
+    this.reversed = false;
     this.age = 0;
 
     if (this.style === 'laser') {
       this.w = 34;
       this.h = 6;
+    } else if (this.style === 'rainbow') {
+      this.w = 52;
+      this.h = 14;
+    } else if (this.style === 'fireball') {
+      this.w = 20;
+      this.h = 20;
+    } else if (this.style === 'boomerang') {
+      this.w = 20;
+      this.h = 20;
+    } else if (this.style === 'homing') {
+      this.w = 18;
+      this.h = 18;
     } else if (this.style === 'bounce') {
       this.w = 14;
       this.h = 14;
@@ -42,13 +56,50 @@ export class Bullet {
     this.hitIds = new Set();
   }
 
-  update(dt) {
+  update(dt, targets = []) {
     this.age += dt;
-    this.x += this.vx * dt;
 
-    if (this.style === 'wave') {
+    if (this.style === 'boomerang') {
+      this.vx -= this.initialDir * 980 * dt;
+      if (!this.reversed && Math.sign(this.vx) !== this.initialDir) {
+        this.reversed = true;
+        this.hitIds.clear(); // Allow hitting enemies again on return!
+      }
+      this.x += this.vx * dt;
+      this.y += this.vy * dt;
+    } else if (this.style === 'homing' && targets.length > 0) {
+      let nearest = null;
+      let bestDist = Infinity;
+      const bx = this.x + this.w / 2;
+      const by = this.y + this.h / 2;
+      for (const t of targets) {
+        const tx = t.x + t.w / 2;
+        const ty = t.y + t.h / 2;
+        const d = Math.hypot(tx - bx, ty - by);
+        if (d < bestDist && d < 540) {
+          bestDist = d;
+          nearest = { tx, ty };
+        }
+      }
+      if (nearest) {
+        const desiredAngle = Math.atan2(nearest.ty - by, nearest.tx - bx);
+        const speed = Math.max(420, Math.hypot(this.vx, this.vy));
+        const curAngle = Math.atan2(this.vy, this.vx);
+        let diff = desiredAngle - curAngle;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+        const turn = Math.max(-dt * 5.2, Math.min(dt * 5.2, diff));
+        const nextAngle = curAngle + turn;
+        this.vx = Math.cos(nextAngle) * speed;
+        this.vy = Math.sin(nextAngle) * speed;
+      }
+      this.x += this.vx * dt;
+      this.y += this.vy * dt;
+    } else if (this.style === 'wave') {
+      this.x += this.vx * dt;
       this.y = this.baseY + Math.sin(this.age * 16 + this.wavePhase) * 28;
     } else if (this.style === 'bounce') {
+      this.x += this.vx * dt;
       this.vy += 1250 * dt;
       this.y += this.vy * dt;
       if (this.y + this.h >= CONFIG.GROUND_Y) {
@@ -56,6 +107,7 @@ export class Bullet {
         this.vy = -380;
       }
     } else {
+      this.x += this.vx * dt;
       this.y += this.vy * dt;
     }
 
@@ -81,6 +133,47 @@ export class Bullet {
         ctx.fillRect(sx, sy - 1, this.w, this.h + 2);
         ctx.fillStyle = '#e0fbff';
         ctx.fillRect(sx + 2, sy + 1, this.w - 4, this.h - 2);
+      } else if (this.style === 'rainbow') {
+        const stripes = ['#ff4d6d', '#ff9f1c', '#ffd24c', '#45d17a', '#4cc9f0', '#9b5de5'];
+        const sh = Math.max(2, Math.floor(this.h / stripes.length));
+        stripes.forEach((col, i) => {
+          ctx.fillStyle = col;
+          ctx.fillRect(sx, sy + i * sh, this.w, sh + 1);
+        });
+        ctx.fillStyle = 'rgba(255,255,255,0.65)';
+        ctx.fillRect(sx + 4, sy + Math.floor(this.h / 2) - 2, this.w - 8, 4);
+      } else if (this.style === 'fireball') {
+        const cx = sx + this.w / 2;
+        const cy = sy + this.h / 2;
+        ctx.fillStyle = '#e85d04';
+        ctx.beginPath();
+        ctx.arc(cx, cy, this.w / 2 + 1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffd166';
+        ctx.beginPath();
+        ctx.arc(cx, cy, this.w / 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(cx - 2, cy - 2, 3, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (this.style === 'boomerang') {
+        const cx = sx + this.w / 2;
+        const cy = sy + this.h / 2;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(this.age * 16);
+        ctx.strokeStyle = '#00b4d8';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.arc(0, 0, 8, -Math.PI * 0.75, Math.PI * 0.25);
+        ctx.stroke();
+        ctx.strokeStyle = '#caf0f8';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.restore();
+      } else if (this.style === 'homing') {
+        drawStarShape(ctx, sx + this.w / 2, sy + this.h / 2, 9, 4, '#ffd166', '#ffffff');
       } else if (this.style === 'wave') {
         ctx.fillStyle = '#f15bb5';
         ctx.fillRect(sx, sy, this.w, this.h);

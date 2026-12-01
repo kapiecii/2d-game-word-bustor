@@ -255,7 +255,7 @@
 * **評価・コイン方式**:
   * スコア制を採用する（コイン取得、敵撃破、ミッション成功、クリアタイム等で加算・ハイスコア保存）。
   * ステージで集めたコイン（＋ステージクリアボーナス3枚）を累計所持コイン（`totalCoins`）として `localStorage` に保存し、**Hero Shop** でアイテムを購入できる。
-* **Weapons（攻撃能力が変わる武器・全9種）**:
+* **Weapons（攻撃能力が変わる武器・全13種）**:
   * `Normal Buster`（初期装備・最大3発）
   * `Rapid Buster`（15 coins・連射＆弾速アップ、最大5発）
   * `Twin Shot`（25 coins・上下2発同時発射）
@@ -264,10 +264,14 @@
   * `Laser Beam`（40 coins・超高速貫通レーザー、2ダメージ）
   * `Bounce Shot`（40 coins・地面を跳ねるバウンド弾、2ダメージ）
   * `Wave Buster`（45 coins・波状にうねる2連プラズマ弾）
-  * `Mega Nova`（60 coins・5方向ショット＋高速チャージの最強武器）
-* **Fashion（見た目が変わるファッションアイテム・全16種）**:
+  * `Boomerang`（45 coins・戻ってくる貫通ブーメラン、行き帰り2ヒット）
+  * `Homing Star`（50 coins・敵を自動追尾する星型弾、2ダメージ）
+  * `Fireball Cannon`（55 coins・3ダメージ爆発ファイアボール）
+  * `Mega Nova`（60 coins・5方向ショット＋高速チャージ）
+  * `Rainbow Beam`（75 coins・虹色の超極太貫通レーザー、3ダメージ＋高速チャージ）
+* **Fashion（見た目が変わるファッションアイテム・全21種）**:
   * **スーツカラー（8色）**: `Red Suit` / `Blue Suit` / `Emerald Suit` / `Sakura Pink` / `Ninja Black` / `Ice Cyan` / `Star Gold` / `Galaxy Purple`
-  * **アクセサリー（8種）**: `No Accessory` / `Sunglasses` / `Cat Ears` / `Hero Cape` / `Wizard Hat` / `Golden Halo` / `King Crown` / `Angel Wings`
+  * **アクセサリー（13種）**: `No Accessory` / `Sunglasses` / `Cat Ears` / `Bunny Ears` / `Hero Cape` / `Dino Horns` / `Wizard Hat` / `Pirate Hat` / `Golden Halo` / `King Crown` / `Angel Wings` / `Jetpack` / `Dragon Wings`
 
 ## 8. グラフィック・サウンド方針
 

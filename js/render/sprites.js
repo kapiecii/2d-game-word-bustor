@@ -311,6 +311,53 @@ export function drawPlayerCape(ctx, accessoryId, drawX, drawY, spriteW, spriteH,
     ctx.fill();
     ctx.stroke();
     ctx.restore();
+  } else if (accessoryId === 'acc_jetpack') {
+    const backX = facing > 0 ? drawX + spriteW * 0.16 : drawX + spriteW * 0.64;
+    const jpW = Math.max(8, Math.round(spriteW * 0.2));
+    const jpH = Math.round(spriteH * 0.34);
+    const jpY = Math.round(drawY + spriteH * 0.42);
+    const flameH = 6 + Math.abs(Math.sin(time * 24)) * 9;
+
+    ctx.save();
+    ctx.fillStyle = '#8d9cb8';
+    ctx.fillRect(backX, jpY, jpW, jpH);
+    ctx.strokeStyle = '#2d374c';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(backX, jpY, jpW, jpH);
+    ctx.fillStyle = '#4cc9f0';
+    ctx.fillRect(backX + 2, jpY + 4, jpW - 4, 5);
+    // Thruster flame
+    ctx.fillStyle = '#ff6d00';
+    ctx.beginPath();
+    ctx.moveTo(backX + 1, jpY + jpH);
+    ctx.lineTo(backX + jpW / 2, jpY + jpH + flameH);
+    ctx.lineTo(backX + jpW - 1, jpY + jpH);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#ffd24c';
+    ctx.fillRect(backX + Math.floor(jpW / 2) - 2, jpY + jpH, 4, Math.max(3, flameH * 0.55));
+    ctx.restore();
+  } else if (accessoryId === 'acc_dragon_wings') {
+    const flap = Math.sin(time * 10) * 6;
+    const backX = facing > 0 ? drawX + spriteW * 0.28 : drawX + spriteW * 0.72;
+    const midY = drawY + spriteH * 0.52;
+    const tipX = backX - facing * (spriteW * 0.6);
+
+    ctx.save();
+    ctx.fillStyle = '#c1121f';
+    ctx.strokeStyle = '#1a1f36';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(backX, midY);
+    ctx.lineTo(tipX, midY - spriteH * 0.32 + flap);
+    ctx.lineTo(tipX + facing * 8, midY - spriteH * 0.04 + flap * 0.6);
+    ctx.lineTo(tipX + facing * 3, midY + spriteH * 0.12 + flap * 0.3);
+    ctx.lineTo(tipX + facing * 12, midY + spriteH * 0.22);
+    ctx.lineTo(backX, midY + spriteH * 0.16);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
   }
 }
 
@@ -406,6 +453,71 @@ export function drawPlayerFrontAccessory(ctx, accessoryId, drawX, drawY, spriteW
     ctx.beginPath();
     ctx.ellipse(cx, cy, spriteW * 0.25, Math.max(4, spriteH * 0.07), 0, 0, Math.PI * 2);
     ctx.stroke();
+    ctx.restore();
+  } else if (accessoryId === 'acc_bunny_ears') {
+    const earW = Math.max(6, Math.round(spriteW * 0.14));
+    const earH = Math.round(spriteH * 0.34);
+    const leftX = Math.round(drawX + spriteW * 0.32);
+    const rightX = Math.round(drawX + spriteW * 0.54);
+    const baseY = Math.round(drawY + spriteH * 0.06);
+    ctx.save();
+    [leftX, rightX].forEach((ex) => {
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#9fb0cc';
+      ctx.lineWidth = 1.5;
+      ctx.fillRect(ex, baseY - earH, earW, earH);
+      ctx.strokeRect(ex, baseY - earH, earW, earH);
+      ctx.fillStyle = '#ff9ec7';
+      ctx.fillRect(ex + 2, baseY - earH + 3, Math.max(2, earW - 4), earH - 6);
+    });
+    ctx.restore();
+  } else if (accessoryId === 'acc_dino_horns') {
+    const baseY = Math.round(drawY + spriteH * 0.1);
+    const leftX = Math.round(drawX + spriteW * 0.24);
+    const rightX = Math.round(drawX + spriteW * 0.76);
+    const h = Math.round(spriteH * 0.22);
+    ctx.save();
+    ctx.fillStyle = '#ffd166';
+    ctx.strokeStyle = '#9e5a00';
+    ctx.lineWidth = 2;
+    // Left horn
+    ctx.beginPath();
+    ctx.moveTo(leftX + 5, baseY);
+    ctx.lineTo(leftX - 8, baseY - h);
+    ctx.lineTo(leftX + 12, baseY - 2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    // Right horn
+    ctx.beginPath();
+    ctx.moveTo(rightX - 5, baseY);
+    ctx.lineTo(rightX + 8, baseY - h);
+    ctx.lineTo(rightX - 12, baseY - 2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  } else if (accessoryId === 'acc_pirate_hat') {
+    const hatW = Math.round(spriteW * 0.78);
+    const hatH = Math.round(spriteH * 0.24);
+    const hx = Math.round(drawX + (spriteW - hatW) / 2);
+    const hy = Math.round(drawY - hatH * 0.65);
+    ctx.save();
+    ctx.fillStyle = '#1d2436';
+    ctx.beginPath();
+    ctx.moveTo(hx, hy + hatH);
+    ctx.lineTo(hx + hatW * 0.14, hy + 2);
+    ctx.lineTo(hx + hatW * 0.5, hy - 4);
+    ctx.lineTo(hx + hatW * 0.86, hy + 2);
+    ctx.lineTo(hx + hatW, hy + hatH);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#ffd24c';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    // Mini skull mark
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(hx + hatW * 0.44, hy + hatH * 0.34, Math.max(5, hatW * 0.12), Math.max(5, hatH * 0.38));
     ctx.restore();
   }
 }
