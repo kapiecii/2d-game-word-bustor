@@ -56,6 +56,9 @@ export class Game {
 
     this.stage = stageData;
     this.highScore = highScore;
+    this.charType = charType;
+    this.equipped = equipped;
+    this.difficulty = difficulty;
     const scaling = getStageScaling(stageData.world, difficulty);
 
     this.player = new Player(
@@ -584,7 +587,17 @@ export class Game {
   }
 
   retryFromCheckpoint() {
-    // Infinite lives: restore 3 hearts and respawn at checkpoint
+    // Hard mode: running out of life restarts the entire stage from the beginning
+    if (this.difficulty === 'hard') {
+      this.startStage(this.stage, this.charType, this.highScore, this.equipped, this.difficulty);
+      this.player.invulnTimer = 1.0;
+      this.audio.missionFail();
+      this.buddy.setMood('encourage', 2.5);
+      this.spawnFloatingText('TRY AGAIN! STAGE RESTART!', this.player.x + 60, this.player.y - 24, '#ff6b6b');
+      return;
+    }
+
+    // Easy / Normal: infinite lives — restore 3 hearts and respawn at checkpoint
     this.player.lives = CONFIG.PLAYER_MAX_LIVES;
     const respawnX = this.bossArenaLocked && this.boss ? this.boss.arenaLeft + 40 : this.missionManager.checkpointX;
     this.player.resetPosition(respawnX, CONFIG.GROUND_Y - CONFIG.PLAYER_HEIGHT - 20);
