@@ -1,4 +1,4 @@
-// World & Stage Registry (12 Worlds x 4 Stages = 48 Stages)
+// World & Stage Registry (16 Worlds x 4 Stages = 64 Stages)
 
 import { FOREST_STAGES } from './stages/forest.js';
 import { DESERT_STAGES } from './stages/desert.js';
@@ -12,6 +12,10 @@ import { SPACE_STAGES } from './stages/space.js';
 import { CASTLE_STAGES } from './stages/castle.js';
 import { DINO_STAGES } from './stages/dino.js';
 import { GHOST_STAGES } from './stages/ghost.js';
+import { NINJA_STAGES } from './stages/ninja.js';
+import { TOY_STAGES } from './stages/toy.js';
+import { PIRATE_STAGES } from './stages/pirate.js';
+import { CRYSTAL_STAGES } from './stages/crystal.js';
 
 export const WORLDS = [
   {
@@ -146,6 +150,50 @@ export const WORLDS = [
       { id: 'ghost-3', label: 'Ghost 4', subtitle: 'Phantom Ghost', isBoss: true },
     ],
   },
+  {
+    id: 'ninja',
+    name: '13. Ninja World',
+    implemented: true,
+    stages: [
+      { id: 'ninja-1', label: 'Ninja 1', subtitle: 'Bamboo Path', isBoss: false },
+      { id: 'ninja-2', label: 'Ninja 2', subtitle: 'Sakura Roofs', isBoss: false },
+      { id: 'ninja-2b', label: 'Ninja 3', subtitle: 'Shogun Keep', isBoss: false },
+      { id: 'ninja-3', label: 'Ninja 4', subtitle: 'Shadow Shogun', isBoss: true },
+    ],
+  },
+  {
+    id: 'toy',
+    name: '14. Toy World',
+    implemented: true,
+    stages: [
+      { id: 'toy-1', label: 'Toy 1', subtitle: 'Block City', isBoss: false },
+      { id: 'toy-2', label: 'Toy 2', subtitle: 'Train Track', isBoss: false },
+      { id: 'toy-2b', label: 'Toy 3', subtitle: 'Clockwork Box', isBoss: false },
+      { id: 'toy-3', label: 'Toy 4', subtitle: 'Mecha Bear', isBoss: true },
+    ],
+  },
+  {
+    id: 'pirate',
+    name: '15. Pirate World',
+    implemented: true,
+    stages: [
+      { id: 'pirate-1', label: 'Pirate 1', subtitle: 'Harbor Dock', isBoss: false },
+      { id: 'pirate-2', label: 'Pirate 2', subtitle: 'Treasure Beach', isBoss: false },
+      { id: 'pirate-2b', label: 'Pirate 3', subtitle: 'Skull Cove', isBoss: false },
+      { id: 'pirate-3', label: 'Pirate 4', subtitle: 'Captain Shark', isBoss: true },
+    ],
+  },
+  {
+    id: 'crystal',
+    name: '16. Crystal World',
+    implemented: true,
+    stages: [
+      { id: 'crystal-1', label: 'Crystal 1', subtitle: 'Gem Tunnel', isBoss: false },
+      { id: 'crystal-2', label: 'Crystal 2', subtitle: 'Prism Bridge', isBoss: false },
+      { id: 'crystal-2b', label: 'Crystal 3', subtitle: 'Diamond Core', isBoss: false },
+      { id: 'crystal-3', label: 'Crystal 4', subtitle: 'Crystal Phoenix', isBoss: true },
+    ],
+  },
 ];
 
 const STAGE_DATA_MAP = {
@@ -161,6 +209,10 @@ const STAGE_DATA_MAP = {
   ...CASTLE_STAGES,
   ...DINO_STAGES,
   ...GHOST_STAGES,
+  ...NINJA_STAGES,
+  ...TOY_STAGES,
+  ...PIRATE_STAGES,
+  ...CRYSTAL_STAGES,
 };
 
 export function getStageData(stageId) {

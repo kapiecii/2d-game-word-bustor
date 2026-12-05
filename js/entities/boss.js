@@ -19,6 +19,10 @@ const BOSS_PATTERNS = {
   dark_knight: ['dash', 'double_shot', 'jump'],
   trex_king: ['big_jump', 'dash', 'shoot'],
   phantom_ghost: ['hover_pause', 'spread_shot', 'hover_drop'],
+  shadow_shogun: ['dash', 'spread_shot', 'jump'],
+  mecha_bear: ['big_jump', 'double_shot', 'dash'],
+  captain_shark: ['dash', 'spread_shot', 'big_jump'],
+  crystal_phoenix: ['hover_drop', 'spread_shot', 'swoop'],
 };
 
 export class Boss {

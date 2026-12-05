@@ -23,6 +23,14 @@ export function drawWorldBackground(ctx, worldId, cameraX, stageWidth, time) {
     drawDinoBackground(ctx, cameraX, stageWidth, time);
   } else if (worldId === 'ghost') {
     drawGhostBackground(ctx, cameraX, stageWidth, time);
+  } else if (worldId === 'ninja') {
+    drawNinjaBackground(ctx, cameraX, stageWidth, time);
+  } else if (worldId === 'toy') {
+    drawToyBackground(ctx, cameraX, stageWidth, time);
+  } else if (worldId === 'pirate') {
+    drawPirateBackground(ctx, cameraX, stageWidth, time);
+  } else if (worldId === 'crystal') {
+    drawCrystalBackground(ctx, cameraX, stageWidth, time);
   } else {
     drawForestBackground(ctx, cameraX, stageWidth, time);
   }
@@ -751,6 +759,220 @@ function drawGhostBackground(ctx, cameraX, stageWidth, time) {
     ctx.beginPath();
     ctx.arc(wx, wy, 6, 0, Math.PI * 2);
     ctx.fill();
+  }
+}
+
+function drawNinjaBackground(ctx, cameraX, stageWidth, time) {
+  const w = ctx.canvas.width || CONFIG.CANVAS_WIDTH;
+  const h = ctx.canvas.height || CONFIG.CANVAS_HEIGHT;
+  const groundTop = CONFIG.GROUND_Y;
+
+  const sky = ctx.createLinearGradient(0, 0, 0, groundTop);
+  sky.addColorStop(0, '#1a1438');
+  sky.addColorStop(0.55, '#4c2659');
+  sky.addColorStop(1, '#c94b64');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, w, h);
+
+  // Big crimson-gold moon
+  ctx.fillStyle = 'rgba(255, 232, 180, 0.9)';
+  ctx.beginPath();
+  ctx.arc(w - 230, 130, 56, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Pagoda silhouettes (0.25x)
+  const pOffset = -(cameraX * 0.25) % 420;
+  ctx.fillStyle = '#251833';
+  for (let i = -1; i < 6; i++) {
+    const px = pOffset + i * 420 + 60;
+    ctx.fillRect(px + 20, groundTop - 160, 80, 160);
+    ctx.fillRect(px, groundTop - 170, 120, 16);
+    ctx.fillRect(px + 12, groundTop - 220, 96, 14);
+    ctx.fillRect(px + 28, groundTop - 210, 64, 42);
+    ctx.fillStyle = '#ffd166';
+    ctx.fillRect(px + 48, groundTop - 130, 24, 30);
+    ctx.fillStyle = '#251833';
+  }
+
+  // Bamboo stalks (0.45x)
+  const bOffset = -(cameraX * 0.45) % 160;
+  ctx.fillStyle = '#2d6a4f';
+  for (let i = -1; i < 12; i++) {
+    const bx = bOffset + i * 160 + 20;
+    ctx.fillRect(bx, groundTop - 240, 10, 240);
+    ctx.fillRect(bx + 20, groundTop - 190, 8, 190);
+  }
+
+  drawTiledGround(ctx, w, h, groundTop, cameraX, stageWidth, {
+    top1: '#5c4b51',
+    top2: '#3f3238',
+    tuft: '#ff9ec7',
+    body: '#2d2329',
+    line: '#1c1519',
+    speck: '#4a3b42',
+  });
+
+  // Falling sakura petals
+  ctx.fillStyle = 'rgba(255, 175, 204, 0.85)';
+  for (let i = 0; i < 18; i++) {
+    const sx = ((i * 120 - time * 35 - cameraX * 0.4) % w + w) % w;
+    const sy = ((i * 83 + time * 42) % groundTop + groundTop) % groundTop;
+    ctx.fillRect(sx, sy, 6, 4);
+  }
+}
+
+function drawToyBackground(ctx, cameraX, stageWidth, time) {
+  const w = ctx.canvas.width || CONFIG.CANVAS_WIDTH;
+  const h = ctx.canvas.height || CONFIG.CANVAS_HEIGHT;
+  const groundTop = CONFIG.GROUND_Y;
+
+  const sky = ctx.createLinearGradient(0, 0, 0, groundTop);
+  sky.addColorStop(0, '#56ccf2');
+  sky.addColorStop(0.6, '#a0e7ff');
+  sky.addColorStop(1, '#fff6cc');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, w, h);
+
+  // Giant toy block towers (0.35x)
+  const blkOffset = -(cameraX * 0.35) % 260;
+  const colors = ['#ff595e', '#ffca3a', '#8ac926', '#1982c4'];
+  for (let i = -1; i < 8; i++) {
+    const bx = blkOffset + i * 260 + 20;
+    const col = colors[(i + 8) % colors.length];
+    const bh = 130 + ((i * 47) % 100);
+    ctx.fillStyle = col;
+    ctx.fillRect(bx, groundTop - bh, 96, bh);
+    // Lego studs on top
+    ctx.fillRect(bx + 12, groundTop - bh - 12, 22, 12);
+    ctx.fillRect(bx + 62, groundTop - bh - 12, 22, 12);
+    ctx.strokeStyle = 'rgba(0,0,0,0.18)';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(bx, groundTop - bh, 96, bh);
+  }
+
+  // Floating toy balloons
+  for (let i = 0; i < 6; i++) {
+    const bx = ((i * 260 - cameraX * 0.2) % w + w) % w;
+    const by = 140 + Math.sin(time * 2 + i) * 18 + (i % 3) * 45;
+    ctx.fillStyle = colors[i % colors.length];
+    ctx.beginPath();
+    ctx.arc(bx, by, 18, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(bx, by + 18);
+    ctx.lineTo(bx, by + 44);
+    ctx.stroke();
+  }
+
+  drawTiledGround(ctx, w, h, groundTop, cameraX, stageWidth, {
+    top1: '#ffca3a',
+    top2: '#ff9f1c',
+    tuft: '#ff595e',
+    body: '#1982c4',
+    line: '#115a8a',
+    speck: '#56ccf2',
+  });
+}
+
+function drawPirateBackground(ctx, cameraX, stageWidth, time) {
+  const w = ctx.canvas.width || CONFIG.CANVAS_WIDTH;
+  const h = ctx.canvas.height || CONFIG.CANVAS_HEIGHT;
+  const groundTop = CONFIG.GROUND_Y;
+
+  const sky = ctx.createLinearGradient(0, 0, 0, groundTop);
+  sky.addColorStop(0, '#ff7b54');
+  sky.addColorStop(0.5, '#ffb26b');
+  sky.addColorStop(1, '#ffd56f');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, w, h);
+
+  // Tropical sunset sun
+  ctx.fillStyle = 'rgba(255, 248, 200, 0.92)';
+  ctx.beginPath();
+  ctx.arc(w * 0.52, groundTop - 130, 56, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Ocean horizon strip
+  ctx.fillStyle = '#0077b6';
+  ctx.fillRect(0, groundTop - 110, w, 110);
+  ctx.fillStyle = 'rgba(144, 224, 239, 0.35)';
+  for (let i = 0; i < 8; i++) {
+    const wx = ((i * 200 + time * 24 - cameraX * 0.25) % w + w) % w;
+    ctx.fillRect(wx, groundTop - 80 + (i % 3) * 24, 70, 5);
+  }
+
+  // Distant pirate ship masts (0.25x)
+  const sOffset = -(cameraX * 0.25) % 520;
+  for (let i = -1; i < 5; i++) {
+    const sx = sOffset + i * 520 + 100;
+    ctx.fillStyle = '#4a2c18';
+    ctx.fillRect(sx, groundTop - 135, 110, 32);
+    ctx.fillRect(sx + 50, groundTop - 225, 8, 95);
+    ctx.fillStyle = '#f8f9fa';
+    ctx.fillRect(sx + 20, groundTop - 210, 68, 52);
+  }
+
+  // Wooden ship-deck plank floor
+  drawTiledGround(ctx, w, h, groundTop, cameraX, stageWidth, {
+    top1: '#b5743c',
+    top2: '#8c5325',
+    tuft: '#ffd166',
+    body: '#6e3f19',
+    line: '#4a290e',
+    speck: '#8f592c',
+  });
+}
+
+function drawCrystalBackground(ctx, cameraX, stageWidth, time) {
+  const w = ctx.canvas.width || CONFIG.CANVAS_WIDTH;
+  const h = ctx.canvas.height || CONFIG.CANVAS_HEIGHT;
+  const groundTop = CONFIG.GROUND_Y;
+
+  const sky = ctx.createLinearGradient(0, 0, 0, groundTop);
+  sky.addColorStop(0, '#090d26');
+  sky.addColorStop(0.55, '#1b1f4f');
+  sky.addColorStop(1, '#3a2268');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, w, h);
+
+  // Giant glowing crystal spires (0.35x)
+  const cOffset = -(cameraX * 0.35) % 280;
+  for (let i = -1; i < 8; i++) {
+    const cx = cOffset + i * 280 + 30;
+    const ch = 160 + ((i * 59) % 130);
+    ctx.fillStyle = i % 2 === 0 ? '#4cc9f0' : '#f72585';
+    ctx.beginPath();
+    ctx.moveTo(cx, groundTop);
+    ctx.lineTo(cx + 28, groundTop - ch);
+    ctx.lineTo(cx + 60, groundTop);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+    ctx.beginPath();
+    ctx.moveTo(cx + 28, groundTop - ch);
+    ctx.lineTo(cx + 42, groundTop);
+    ctx.lineTo(cx + 20, groundTop);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  drawTiledGround(ctx, w, h, groundTop, cameraX, stageWidth, {
+    top1: '#72efdd',
+    top2: '#48bfe3',
+    tuft: '#ffffff',
+    body: '#3a0ca3',
+    line: '#240046',
+    speck: '#7209b7',
+  });
+
+  // Shimmering prism sparkles
+  for (let i = 0; i < 16; i++) {
+    const px = ((i * 140 + time * 16 - cameraX * 0.5) % w + w) % w;
+    const py = 120 + Math.sin(time * 2.5 + i) * 70 + (i % 4) * 90;
+    ctx.fillStyle = i % 2 === 0 ? 'rgba(114, 239, 221, 0.85)' : 'rgba(247, 37, 133, 0.85)';
+    ctx.fillRect(px, py, 5, 5);
   }
 }
 

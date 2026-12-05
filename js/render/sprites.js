@@ -1073,7 +1073,184 @@ const BOSS_GHOST_1 = [
   '................',
 ];
 
+const BOSS_SHOGUN_0 = [
+  '.YY..........YY.',
+  '..YY..DDDD..YY..',
+  '...YYDDDDDDYY...',
+  '..DDDDDDDDDDDD..',
+  '..DDDRRZZRRDDD..',
+  '..DDDDDDDDDDDD..',
+  '.RRDDYYYYYYDDRR.',
+  'RRDDDDDDDDDDDDRR',
+  'RR.DDDDYYDDDD.RR',
+  '....DDDDDDDD....',
+  '...RRRR..RRRR...',
+  '...DDDD..DDDD...',
+  '..DDDDD..DDDDD..',
+  '................',
+];
+
+const BOSS_SHOGUN_1 = [
+  '..YY........YY..',
+  '...YY.DDDD.YY...',
+  '...YYDDDDDDYY...',
+  '..DDDDDDDDDDDD..',
+  '..DDDRRZZRRDDD..',
+  '..DDDDDDDDDDDD..',
+  'RRRDDYYYYYYDDRRR',
+  'RR.DDDDDDDDDD.RR',
+  '....DDDDDDDD....',
+  '...RRRR..RRRR...',
+  '..DDDD....DDDD..',
+  '.DDDDD....DDDDD.',
+  '................',
+  '................',
+];
+
+const BOSS_BEAR_0 = [
+  '..BB........BB..',
+  '.BBBB..BB..BBBB.',
+  '..BBBBBBBBBBBB..',
+  '.BBBBCCCCCCBBBB.',
+  '.BBBCWCCCCWCBBB.',
+  '.BBBBCCEECCBBBB.',
+  '..BBBBBBBBBBBB..',
+  '.SSBBYYYYYYBBSS.',
+  'SSSBBBBBBBBBBSSS',
+  'SS.BBBYYYYBBB.SS',
+  '....BBBBBBBB....',
+  '...BBB....BBB...',
+  '..SSSS....SSSS..',
+  '................',
+];
+
+const BOSS_BEAR_1 = [
+  '..BB........BB..',
+  '.BBBB..BB..BBBB.',
+  '..BBBBBBBBBBBB..',
+  '.BBBBCCCCCCBBBB.',
+  '.BBBCWCCCCWCBBB.',
+  '.BBBBCCEECCBBBB.',
+  '..BBBBBBBBBBBB..',
+  'SSSBBYYYYYYBBSSS',
+  'SS.BBBBBBBBBB.SS',
+  '....BBYYYYBB....',
+  '...BBB....BBB...',
+  '..SSSS....SSSS..',
+  '................',
+  '................',
+];
+
+const BOSS_SHARK_0 = [
+  '....DDDDDDDD....',
+  '..DDYYYYYYYYDD..',
+  '...DDDDDDDDDD...',
+  '..BBBBBBBBBBBB..',
+  '.BBBBWBBBBWBBBB.',
+  '.BBBBEBBBBEBBBB.',
+  '.BBBBWWWWWWBBBB.',
+  '..BBBBBBBBBBBB..',
+  '.RRBBBBWWBBBBRR.',
+  'RRRBBBBWWBBBBRRR',
+  '....BBBBBBBB....',
+  '...BBB....BBB...',
+  '..DDDD....DDDD..',
+  '................',
+];
+
+const BOSS_SHARK_1 = [
+  '....DDDDDDDD....',
+  '..DDYYYYYYYYDD..',
+  '...DDDDDDDDDD...',
+  '..BBBBBBBBBBBB..',
+  '.BBBBWBBBBWBBBB.',
+  '.BBBBEBBBBEBBBB.',
+  '.BBBBWWWWWWBBBB.',
+  'RRRBBBBBBBBBBBBB',
+  'RR.BBBBWWBBBB.RR',
+  '....BBBBBBBB....',
+  '..BBB......BBB..',
+  '.DDDD......DDDD.',
+  '................',
+  '................',
+];
+
+const BOSS_PHOENIX_0 = [
+  'PP....CCCC....PP',
+  'PPP..CWWWWC..PPP',
+  'PPPPCCCCCCCCPPPP',
+  '.PPPCCEYYECCPPP.',
+  '..PPCCYYYYCCPP..',
+  '...PCCCCCCCCP...',
+  '....CCCCCCCC....',
+  '...PCCCCCCCCP...',
+  '..PPCCWWWWCCPP..',
+  '.....CC..CC.....',
+  '....YYY..YYY....',
+  '................',
+  '................',
+  '................',
+];
+
+const BOSS_PHOENIX_1 = [
+  '......CCCC......',
+  '.....CWWWWC.....',
+  '....CCCCCCCC....',
+  '...PCCEYYECCP...',
+  '..PPCCYYYYCCPP..',
+  '.PPPCCCCCCCCPPP.',
+  'PPPPCCCCCCCCPPPP',
+  'PPP.CCCCCCCC.PPP',
+  'PP...CCWWCC...PP',
+  '.....CC..CC.....',
+  '....YYY..YYY....',
+  '................',
+  '................',
+  '................',
+];
+
 export function getBossSprite(bossId, frame = 0, flipX = false, scale = 6) {
+  if (bossId === 'shadow_shogun') {
+    const palette = {
+      Y: '#ffd24c',
+      D: '#1e1b33',
+      R: '#e63946',
+      Z: '#1a1f36',
+    };
+    return getSprite(`boss_shogun_${frame % 2}`, frame % 2 === 0 ? BOSS_SHOGUN_0 : BOSS_SHOGUN_1, palette, scale, flipX);
+  }
+  if (bossId === 'mecha_bear') {
+    const palette = {
+      B: '#a4683b',
+      C: '#f4d3a1',
+      W: '#4cc9f0',
+      E: '#1a1f36',
+      Y: '#ffd166',
+      S: '#8d9cb8',
+    };
+    return getSprite(`boss_bear_${frame % 2}`, frame % 2 === 0 ? BOSS_BEAR_0 : BOSS_BEAR_1, palette, scale, flipX);
+  }
+  if (bossId === 'captain_shark') {
+    const palette = {
+      D: '#1d2436',
+      Y: '#ffd24c',
+      B: '#3a86ff',
+      W: '#ffffff',
+      E: '#1a1f36',
+      R: '#e63946',
+    };
+    return getSprite(`boss_shark_${frame % 2}`, frame % 2 === 0 ? BOSS_SHARK_0 : BOSS_SHARK_1, palette, scale, flipX);
+  }
+  if (bossId === 'crystal_phoenix') {
+    const palette = {
+      P: '#f72585',
+      C: '#4cc9f0',
+      W: '#e0fbff',
+      Y: '#ffd24c',
+      E: '#1a1f36',
+    };
+    return getSprite(`boss_phoenix_${frame % 2}`, frame % 2 === 0 ? BOSS_PHOENIX_0 : BOSS_PHOENIX_1, palette, scale, flipX);
+  }
   if (bossId === 'alien_ufo') {
     const palette = {
       C: '#4cc9f0',

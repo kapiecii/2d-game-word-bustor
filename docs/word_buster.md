@@ -150,7 +150,7 @@
 
 ### 6.1 ステージ構成・進行・再挑戦
 * **ワールド・ステージ数**:
-  * 12つの世界を用意し、各世界に4ステージ（通常3ステージ＋ボス1ステージ）を配置する（現在 **合計48ステージ**）。
+  * 16つの世界を用意し、各世界に4ステージ（通常3ステージ＋ボス1ステージ）を配置する（現在 **合計64ステージ**）。
   * 将来的にさらに世界やステージを追加できる構造にする。
 * **プレイ時間目安**: 1ステージあたり 3〜5分。
 * **ゲーム進行形式**: 通常プレイ（移動・戦闘・コイン収集）とミッション（ゲート開放やナビゲーターの指示達成）を組み合わせる。
@@ -175,11 +175,15 @@
 10. **Castle World**: `Castle 1` → `Castle 2` → `Castle 3` → `Castle 4`（ボス：Dark Knight）
 11. **Dino World**: `Dino 1` → `Dino 2` → `Dino 3` → `Dino 4`（ボス：T-Rex King）
 12. **Ghost World**: `Ghost 1` → `Ghost 2` → `Ghost 3` → `Ghost 4`（ボス：Phantom Ghost）
+13. **Ninja World**: `Ninja 1` → `Ninja 2` → `Ninja 3` → `Ninja 4`（ボス：Shadow Shogun）
+14. **Toy World**: `Toy 1` → `Toy 2` → `Toy 3` → `Toy 4`（ボス：Mecha Bear）
+15. **Pirate World**: `Pirate 1` → `Pirate 2` → `Pirate 3` → `Pirate 4`（ボス：Captain Shark）
+16. **Crystal World**: `Crystal 1` → `Crystal 2` → `Crystal 3` → `Crystal 4`（ボス：Crystal Phoenix）
 
 ※ 各ステージのクリアが次のステージの解放条件となる。
 
 ### 6.2 ボス構成・ボス戦仕様
-* **ボス構成（全12体・個性別AI）**:
+* **ボス構成（全16体・個性別AI）**:
   * **Forest 4：Forest Guardian** — 巨大な森のモンスター。弾・ジャンプ・接近の基本バランス型。
   * **Desert 4：Rock Golem** — 岩石の大型モンスター。高速突進（`"Jump over the boss!"`）とジャンプ攻撃。
   * **Snow 4：Ice Machine** — 氷の大型ロボット。2連弾（`"Jump over the shots!"`）と突進。
@@ -191,7 +195,11 @@
   * **Space 4：Alien UFO** — 宇宙UFO。空中投下・拡散ビーム・急降下。
   * **Castle 4：Dark Knight** — 闇の騎士。高速突進・2連斬撃波・ジャンプ。
   * **Dino 4：T-Rex King** — 恐竜王。大ジャンプ踏みつけ・猛突進・岩弾。
-  * **Ghost 4：Phantom Ghost** — 幽霊の王。空中浮遊・拡散霊弾・上空投下の最終決戦。
+  * **Ghost 4：Phantom Ghost** — 幽霊の王。空中浮遊・拡散霊弾・上空投下。
+  * **Ninja 4：Shadow Shogun** — 影の将軍。高速忍者突進・拡散手裏剣・ジャンプ。
+  * **Toy 4：Mecha Bear** — メカクマ。大ジャンプ・2連レーザー・突進。
+  * **Pirate 4：Captain Shark** — サメ海賊船長。高速突進・拡散砲弾・大ジャンプ。
+  * **Crystal 4：Crystal Phoenix** — 宝石の不死鳥。上空クリスタル投下・拡散弾・急降下の最終決戦。
 * **ボス戦・英語ミッション**:
   * ボスの攻撃パターンや状況に応じて、Buddyが英語で指示を出す。
   * プレイヤーは指示の意味を理解し、適切な操作（攻撃・回避・移動など）を行う。

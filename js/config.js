@@ -83,6 +83,10 @@ export const WORLD_ORDER = [
   'castle',
   'dino',
   'ghost',
+  'ninja',
+  'toy',
+  'pirate',
+  'crystal',
 ];
 
 export function getStageScaling(worldId, difficultyId = 'normal') {
