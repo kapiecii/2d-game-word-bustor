@@ -76,19 +76,19 @@ export class Bullet {
         const tx = t.x + t.w / 2;
         const ty = t.y + t.h / 2;
         const d = Math.hypot(tx - bx, ty - by);
-        if (d < bestDist && d < 540) {
+        if (d < bestDist && d < 420) {
           bestDist = d;
           nearest = { tx, ty };
         }
       }
       if (nearest) {
         const desiredAngle = Math.atan2(nearest.ty - by, nearest.tx - bx);
-        const speed = Math.max(420, Math.hypot(this.vx, this.vy));
+        const speed = Math.max(340, Math.hypot(this.vx, this.vy));
         const curAngle = Math.atan2(this.vy, this.vx);
         let diff = desiredAngle - curAngle;
         while (diff > Math.PI) diff -= Math.PI * 2;
         while (diff < -Math.PI) diff += Math.PI * 2;
-        const turn = Math.max(-dt * 5.2, Math.min(dt * 5.2, diff));
+        const turn = Math.max(-dt * 3.4, Math.min(dt * 3.4, diff));
         const nextAngle = curAngle + turn;
         this.vx = Math.cos(nextAngle) * speed;
         this.vy = Math.sin(nextAngle) * speed;

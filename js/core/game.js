@@ -241,8 +241,10 @@ export class Game {
         ? 9
         : weapon === 'weapon_twin' || weapon === 'weapon_wave'
         ? 6
-        : weapon === 'weapon_rapid' || weapon === 'weapon_homing'
+        : weapon === 'weapon_rapid'
         ? 5
+        : weapon === 'weapon_homing'
+        ? 2
         : CONFIG.MAX_PLAYER_BULLETS;
 
     if (!charged && activePlayerBullets >= maxBullets) {
@@ -310,10 +312,10 @@ export class Game {
       );
     } else if (weapon === 'weapon_homing') {
       this.bullets.push(
-        new Bullet(bx, by - 4, this.player.facing * 450, 0, true, false, false, {
+        new Bullet(bx, by - 4, this.player.facing * 360, 0, true, false, false, {
           style: 'homing',
-          damage: 2,
-          life: 2.5,
+          damage: 1,
+          life: 2.1,
         })
       );
     } else if (weapon === 'weapon_fireball') {

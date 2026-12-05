@@ -273,7 +273,7 @@
   * `Bounce Shot`（40 coins・地面を跳ねるバウンド弾、2ダメージ）
   * `Wave Buster`（45 coins・波状にうねる2連プラズマ弾）
   * `Boomerang`（45 coins・戻ってくる貫通ブーメラン、行き帰り2ヒット）
-  * `Homing Star`（50 coins・敵を自動追尾する星型弾、2ダメージ）
+  * `Homing Star`（50 coins・敵をゆるやかに自動追尾する星型弾、1ダメージ・最大2発）
   * `Fireball Cannon`（55 coins・3ダメージ爆発ファイアボール）
   * `Mega Nova`（60 coins・5方向ショット＋高速チャージ）
   * `Rainbow Beam`（75 coins・虹色の超極太貫通レーザー、3ダメージ＋高速チャージ）
