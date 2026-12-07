@@ -53,6 +53,7 @@ export class Boss {
     this.onGround = true;
 
     this.hitFlash = 0;
+    this.slowTimer = 0;
     this.animTimer = 0;
 
     this.actionState = 'idle';
@@ -76,8 +77,10 @@ export class Boss {
 
   update(dt, player, spawnEnemyBullet, onInstruction) {
     if (!this.alive || !this.active) return;
-    this.animTimer += dt;
     if (this.hitFlash > 0) this.hitFlash = Math.max(0, this.hitFlash - dt);
+    if (this.slowTimer > 0) this.slowTimer = Math.max(0, this.slowTimer - dt);
+    const effDt = this.slowTimer > 0 ? dt * 0.55 : dt;
+    this.animTimer += effDt;
 
     // Announce boss pinch / enraged mode once at <= 50% HP
     if (this.enraged && !this.enrageAnnounced) {
@@ -88,11 +91,12 @@ export class Boss {
       });
     }
 
-    const tempo = (this.enraged ? 1.28 : 1.0) * this.speedMult;
-    const bSpd = (this.enraged ? 1.2 : 1.0) * this.bulletSpeedMult;
+    const slowFactor = this.slowTimer > 0 ? 0.6 : 1.0;
+    const tempo = (this.enraged ? 1.28 : 1.0) * this.speedMult * slowFactor;
+    const bSpd = (this.enraged ? 1.2 : 1.0) * this.bulletSpeedMult * slowFactor;
 
     this.facing = player.x + player.w / 2 < this.x + this.w / 2 ? -1 : 1;
-    this.actionTimer -= dt;
+    this.actionTimer -= effDt;
 
     let useGravity = true;
 

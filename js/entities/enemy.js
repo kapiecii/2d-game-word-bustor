@@ -48,6 +48,7 @@ export class Enemy {
     this.maxHp = this.hp;
     this.alive = true;
     this.hitFlash = 0;
+    this.slowTimer = 0;
     this.animTimer = 0;
     this.shootInterval = Math.max(1.0, (def.shootInterval || 2.4) / spdMult);
     this.shootTimer = this.shootInterval;
@@ -55,11 +56,13 @@ export class Enemy {
 
   update(dt, player, spawnEnemyBullet) {
     if (!this.alive) return;
-    this.animTimer += dt;
     if (this.hitFlash > 0) this.hitFlash = Math.max(0, this.hitFlash - dt);
+    if (this.slowTimer > 0) this.slowTimer = Math.max(0, this.slowTimer - dt);
+    const effDt = this.slowTimer > 0 ? dt * 0.45 : dt;
+    this.animTimer += effDt;
 
     if (this.type === 'red_slime' || this.type === 'blue_slime' || this.type === 'robot') {
-      this.x += this.dir * this.speed * dt;
+      this.x += this.dir * this.speed * effDt;
       if (this.x < this.startX - this.patrolRange) {
         this.x = this.startX - this.patrolRange;
         this.dir = 1;
@@ -68,7 +71,7 @@ export class Enemy {
         this.dir = -1;
       }
     } else if (this.type === 'bat') {
-      this.x += this.dir * this.speed * dt;
+      this.x += this.dir * this.speed * effDt;
       if (this.x < this.startX - this.patrolRange) {
         this.x = this.startX - this.patrolRange;
         this.dir = 1;
@@ -81,7 +84,7 @@ export class Enemy {
       this.dir = player.x < this.x ? -1 : 1;
       const dist = Math.abs(player.x - this.x);
       if (dist < 620) {
-        this.shootTimer -= dt;
+        this.shootTimer -= effDt;
         if (this.shootTimer <= 0) {
           this.shootTimer = this.shootInterval;
           spawnEnemyBullet(
@@ -126,6 +129,8 @@ export class Enemy {
     ctx.save();
     if (this.hitFlash > 0) {
       ctx.filter = 'brightness(2.2)';
+    } else if (this.slowTimer > 0) {
+      ctx.filter = 'hue-rotate(150deg) brightness(1.25)';
     }
     ctx.drawImage(sprite, sx, sy, this.w, this.h);
     ctx.restore();

@@ -24,6 +24,24 @@ export class Bullet {
     } else if (this.style === 'rainbow') {
       this.w = 52;
       this.h = 14;
+    } else if (this.style === 'thunder') {
+      this.w = 58;
+      this.h = 14;
+    } else if (this.style === 'meteor') {
+      this.w = 24;
+      this.h = 24;
+    } else if (this.style === 'ice') {
+      this.w = 18;
+      this.h = 12;
+    } else if (this.style === 'shuriken') {
+      this.w = 16;
+      this.h = 16;
+    } else if (this.style === 'paper_plane') {
+      this.w = 24;
+      this.h = 14;
+    } else if (this.style === 'soccer') {
+      this.w = 20;
+      this.h = 20;
     } else if (this.style === 'fireball') {
       this.w = 20;
       this.h = 20;
@@ -106,6 +124,24 @@ export class Bullet {
         this.y = CONFIG.GROUND_Y - this.h;
         this.vy = -380;
       }
+    } else if (this.style === 'meteor') {
+      this.x += this.vx * dt;
+      this.vy += 950 * dt;
+      this.y += this.vy * dt;
+      if (this.y + this.h >= CONFIG.GROUND_Y) {
+        this.alive = false;
+      }
+    } else if (this.style === 'paper_plane') {
+      this.x += this.vx * dt;
+      this.y = this.baseY + Math.sin(this.age * 6) * 16 - this.age * 10;
+    } else if (this.style === 'soccer') {
+      this.x += this.vx * dt;
+      this.vy += 1150 * dt;
+      this.y += this.vy * dt;
+      if (this.y + this.h >= CONFIG.GROUND_Y) {
+        this.y = CONFIG.GROUND_Y - this.h;
+        this.vy = -440;
+      }
     } else {
       this.x += this.vx * dt;
       this.y += this.vy * dt;
@@ -174,6 +210,106 @@ export class Bullet {
         ctx.restore();
       } else if (this.style === 'homing') {
         drawStarShape(ctx, sx + this.w / 2, sy + this.h / 2, 9, 4, '#ffd166', '#ffffff');
+      } else if (this.style === 'ice') {
+        ctx.fillStyle = '#72d4ff';
+        ctx.beginPath();
+        ctx.moveTo(sx, sy + this.h / 2);
+        ctx.lineTo(sx + this.w / 2, sy);
+        ctx.lineTo(sx + this.w, sy + this.h / 2);
+        ctx.lineTo(sx + this.w / 2, sy + this.h);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(sx + 5, sy + 4, this.w - 10, 4);
+      } else if (this.style === 'shuriken') {
+        const cx = sx + this.w / 2;
+        const cy = sy + this.h / 2;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(this.age * 24);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillRect(-7, -2, 14, 4);
+        ctx.fillRect(-2, -7, 4, 14);
+        ctx.fillStyle = '#1a1f36';
+        ctx.fillRect(-2, -2, 4, 4);
+        ctx.restore();
+      } else if (this.style === 'thunder') {
+        ctx.save();
+        ctx.strokeStyle = '#ffd24c';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy + this.h / 2);
+        ctx.lineTo(sx + 14, sy + 2);
+        ctx.lineTo(sx + 28, sy + this.h - 2);
+        ctx.lineTo(sx + 44, sy + 2);
+        ctx.lineTo(sx + this.w, sy + this.h / 2);
+        ctx.stroke();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.restore();
+      } else if (this.style === 'meteor') {
+        const cx = sx + this.w / 2;
+        const cy = sy + this.h / 2;
+        ctx.fillStyle = '#9d0208';
+        ctx.beginPath();
+        ctx.arc(cx, cy, this.w / 2 + 2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ff6d00';
+        ctx.beginPath();
+        ctx.arc(cx, cy, this.w / 2 - 2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffd24c';
+        ctx.beginPath();
+        ctx.arc(cx - 2, cy - 2, 5, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (this.style === 'paper_plane') {
+        const dir = this.initialDir;
+        const cx = sx + this.w / 2;
+        const cy = sy + this.h / 2;
+        ctx.save();
+        ctx.translate(cx, cy);
+        if (dir < 0) ctx.scale(-1, 1);
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.moveTo(12, 0);
+        ctx.lineTo(-12, -7);
+        ctx.lineTo(-7, 0);
+        ctx.lineTo(-12, 7);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#4cc9f0';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        // Center fold line
+        ctx.beginPath();
+        ctx.moveTo(-7, 0);
+        ctx.lineTo(12, 0);
+        ctx.strokeStyle = '#9fb0cc';
+        ctx.stroke();
+        ctx.restore();
+      } else if (this.style === 'soccer') {
+        const cx = sx + this.w / 2;
+        const cy = sy + this.h / 2;
+        const r = this.w / 2;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(this.age * 14 * this.initialDir);
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#1a1f36';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        // Classic soccer pentagon patches
+        ctx.fillStyle = '#1a1f36';
+        ctx.fillRect(-3, -3, 6, 6);
+        ctx.fillRect(-2, -r + 1, 4, 3);
+        ctx.fillRect(-2, r - 4, 4, 3);
+        ctx.fillRect(-r + 1, -2, 3, 4);
+        ctx.fillRect(r - 4, -2, 3, 4);
+        ctx.restore();
       } else if (this.style === 'wave') {
         ctx.fillStyle = '#f15bb5';
         ctx.fillRect(sx, sy, this.w, this.h);

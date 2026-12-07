@@ -240,13 +240,15 @@ export class Game {
     const maxBullets =
       weapon === 'weapon_nova'
         ? 15
-        : weapon === 'weapon_spread'
+        : weapon === 'weapon_spread' || weapon === 'weapon_shuriken'
         ? 9
         : weapon === 'weapon_twin' || weapon === 'weapon_wave'
         ? 6
         : weapon === 'weapon_rapid'
         ? 5
-        : weapon === 'weapon_homing'
+        : weapon === 'weapon_paper_plane'
+        ? 4
+        : weapon === 'weapon_homing' || weapon === 'weapon_thunder'
         ? 2
         : CONFIG.MAX_PLAYER_BULLETS;
 
@@ -255,10 +257,14 @@ export class Game {
     }
 
     const speed =
-      weapon === 'weapon_rainbow'
+      weapon === 'weapon_thunder'
+        ? 980
+        : weapon === 'weapon_rainbow'
         ? 920
         : weapon === 'weapon_laser'
         ? 860
+        : weapon === 'weapon_shuriken'
+        ? 760
         : weapon === 'weapon_rapid'
         ? 720
         : CONFIG.BULLET_SPEED;
@@ -327,6 +333,58 @@ export class Game {
           style: 'fireball',
           damage: 3,
           life: 2.2,
+        })
+      );
+    } else if (weapon === 'weapon_ice') {
+      this.bullets.push(
+        new Bullet(bx, by - 2, this.player.facing * 560, 0, true, false, false, {
+          style: 'ice',
+          damage: 2,
+          life: 2.2,
+        })
+      );
+    } else if (weapon === 'weapon_shuriken') {
+      [-75, 0, 75].forEach((vy) => {
+        this.bullets.push(
+          new Bullet(bx, by - 2, vx, vy, true, false, false, {
+            style: 'shuriken',
+            damage: 1,
+            life: 1.8,
+          })
+        );
+      });
+    } else if (weapon === 'weapon_thunder') {
+      const tbx = this.player.facing > 0 ? this.player.x + this.player.w : this.player.x - 58;
+      this.bullets.push(
+        new Bullet(tbx, by - 3, vx, 0, true, false, false, {
+          style: 'thunder',
+          piercing: true,
+          damage: 3,
+          life: 1.6,
+        })
+      );
+    } else if (weapon === 'weapon_meteor') {
+      this.bullets.push(
+        new Bullet(bx, by - 10, this.player.facing * 390, -410, true, false, false, {
+          style: 'meteor',
+          damage: 4,
+          life: 2.4,
+        })
+      );
+    } else if (weapon === 'weapon_paper_plane') {
+      this.bullets.push(
+        new Bullet(bx, by - 2, this.player.facing * 460, 0, true, false, false, {
+          style: 'paper_plane',
+          damage: 2,
+          life: 2.8,
+        })
+      );
+    } else if (weapon === 'weapon_soccer') {
+      this.bullets.push(
+        new Bullet(bx, by - 6, this.player.facing * 480, -280, true, false, false, {
+          style: 'soccer',
+          damage: 2,
+          life: 3.0,
         })
       );
     } else if (weapon === 'weapon_wave') {
@@ -507,8 +565,11 @@ export class Game {
           if (!b.piercing) b.alive = false;
 
           this.missionManager.onEnemyHit(enemy);
-          if (b.style === 'fireball') {
-            this.spawnBurst(b.x + b.w / 2, b.y + b.h / 2, '#ff6d00', 12);
+          if (b.style === 'fireball' || b.style === 'meteor') {
+            this.spawnBurst(b.x + b.w / 2, b.y + b.h / 2, '#ff6d00', 14);
+          } else if (b.style === 'ice') {
+            enemy.slowTimer = 2.2;
+            this.spawnBurst(b.x + b.w / 2, b.y + b.h / 2, '#72d4ff', 8);
           }
           const defeated = enemy.takeDamage(b.damage);
           if (defeated) {
@@ -533,6 +594,11 @@ export class Game {
           b.hitIds.add('boss');
           if (!b.piercing) b.alive = false;
 
+          if (b.style === 'ice') {
+            this.boss.slowTimer = 2.0;
+          } else if (b.style === 'fireball' || b.style === 'meteor') {
+            this.spawnBurst(b.x + b.w / 2, b.y + b.h / 2, '#ff6d00', 14);
+          }
           const defeated = this.boss.takeDamage(b.damage);
           this.spawnBurst(b.x, b.y, '#ffd24c', 6);
           if (defeated) {

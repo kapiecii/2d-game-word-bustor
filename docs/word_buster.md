@@ -264,19 +264,25 @@
 * **評価・コイン方式**:
   * スコア制を採用する（コイン取得、敵撃破、ミッション成功、クリアタイム等で加算・ハイスコア保存）。
   * ステージで集めたコイン（＋ステージクリアボーナス3枚）を累計所持コイン（`totalCoins`）として `localStorage` に保存し、**Hero Shop** でアイテムを購入できる。
-* **Weapons（攻撃能力が変わる武器・全13種）**:
+* **Weapons（攻撃能力が変わる武器・全19種）**:
   * `Normal Buster`（初期装備・最大3発）
   * `Rapid Buster`（15 coins・連射＆弾速アップ、最大5発）
+  * `Paper Airplane`（20 coins・ふわっと滑空する紙飛行機、2ダメージ・最大4発）
   * `Twin Shot`（25 coins・上下2発同時発射）
+  * `Soccer Ball`（30 coins・回転しながら元気にバウンドするサッカーボール、2ダメージ）
   * `Hyper Charge`（30 coins・チャージ時間短縮＆大型4ダメージ弾）
   * `Spread Shot`（35 coins・前・斜め上・斜め下の3方向発射）
   * `Laser Beam`（40 coins・超高速貫通レーザー、2ダメージ）
   * `Bounce Shot`（40 coins・地面を跳ねるバウンド弾、2ダメージ）
   * `Wave Buster`（45 coins・波状にうねる2連プラズマ弾）
   * `Boomerang`（45 coins・戻ってくる貫通ブーメラン、行き帰り2ヒット）
+  * `Ice Freeze`（45 coins・当たった敵やボスをスローにする氷弾、2ダメージ）
   * `Homing Star`（50 coins・敵をゆるやかに自動追尾する星型弾、1ダメージ・最大2発）
+  * `Ninja Shuriken`（50 coins・高速回転する3連手裏剣）
   * `Fireball Cannon`（55 coins・3ダメージ爆発ファイアボール）
   * `Mega Nova`（60 coins・5方向ショット＋高速チャージ）
+  * `Thunder Bolt`（65 coins・超高速貫通ジグザグ雷撃、3ダメージ）
+  * `Meteor Rain`（70 coins・山なりに飛んで大爆発する4ダメージ隕石）
   * `Rainbow Beam`（75 coins・虹色の超極太貫通レーザー、3ダメージ＋高速チャージ）
 * **Fashion（見た目が変わるファッションアイテム・全21種）**:
   * **スーツカラー（8色）**: `Red Suit` / `Blue Suit` / `Emerald Suit` / `Sakura Pink` / `Ninja Black` / `Ice Cyan` / `Star Gold` / `Galaxy Purple`
