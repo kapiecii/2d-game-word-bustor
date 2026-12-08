@@ -162,8 +162,10 @@ export const SNOW_STAGES = {
       { id: 's2b_c1', type: 'coin', x: 1020, y: G - 54, w: 24, h: 24 },
       { id: 's2b_gate2', type: 'gate', x: 1500, y: G - 130, w: 34, h: 130, open: false },
 
-      // Area 3: Shoot the high bat!
-      { id: 's2b_tree1', type: 'tree', x: 1740, y: G - 115, w: 120, h: 26 },
+      // Area 3: Shoot the biggest number! (2, 8, 5)
+      { id: 's2b_n2', type: 'number_target', num: 2, x: 1760, y: G - 62, w: 44, h: 44 },
+      { id: 's2b_n8', type: 'number_target', num: 8, x: 1940, y: G - 122, w: 44, h: 44 },
+      { id: 's2b_n5', type: 'number_target', num: 5, x: 2120, y: G - 62, w: 44, h: 44 },
       { id: 's2b_gate3', type: 'gate', x: 2360, y: G - 130, w: 34, h: 130, open: false },
 
       // Goal
@@ -197,16 +199,14 @@ export const SNOW_STAGES = {
         gateId: 's2b_gate2',
       },
       {
-        id: 'ms2b_hbat',
+        id: 'ms2b_biggest',
         triggerX: 1550,
         checkpointX: 1570,
-        type: 'defeat_enemy_type',
-        targetId: 's2b_bat_high',
-        forbiddenIds: ['s2b_bat_low'],
-        targetCount: 1,
-        text: 'Shoot the high bat!',
-        jp: '高いところのコウモリを撃とう！（低い方は撃たないで）',
-        timeLimit: 30,
+        type: 'shoot_number',
+        targetNum: 8,
+        text: 'Shoot the biggest number!',
+        jp: 'いちばん大きい数字（BIGGEST）を撃とう！',
+        timeLimit: 25,
         gateId: 's2b_gate3',
       },
     ],

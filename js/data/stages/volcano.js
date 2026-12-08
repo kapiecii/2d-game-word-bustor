@@ -160,8 +160,10 @@ export const VOLCANO_STAGES = {
     width: 3100,
     startX: 60,
     objects: [
-      // Area 1: Shoot the red slime!
-      { id: 'v2b_c1', type: 'coin', x: 240, y: G - 56, w: 24, h: 24 },
+      // Area 1: Opposite of UP? (DOWN / LEFT / SKY)
+      { id: 'v2b_ch1', type: 'choice_target', label: 'LEFT', x: 260, y: G - 62, w: 74, h: 42 },
+      { id: 'v2b_ch2', type: 'choice_target', label: 'DOWN', x: 460, y: G - 124, w: 74, h: 42 },
+      { id: 'v2b_ch3', type: 'choice_target', label: 'SKY', x: 660, y: G - 62, w: 74, h: 42 },
       { id: 'v2b_gate1', type: 'gate', x: 880, y: G - 130, w: 34, h: 130, open: false },
 
       // Area 2: Jump on the box, then the tree!
@@ -184,16 +186,15 @@ export const VOLCANO_STAGES = {
     ],
     missions: [
       {
-        id: 'mv2b_red',
+        id: 'mv2b_opp_up',
         triggerX: 40,
         checkpointX: 60,
-        type: 'defeat_enemy_type',
-        targetType: 'red_slime',
-        forbiddenEnemyType: 'blue_slime',
-        targetCount: 1,
-        text: 'Shoot the red slime!',
-        jp: '赤いスライムを撃とう！（青は撃たないで）',
-        timeLimit: 30,
+        type: 'shoot_choice',
+        targetLabel: 'DOWN',
+        text: 'Opposite of UP?',
+        spokenText: 'What is the opposite of up?',
+        jp: 'UP（うえ）の反対の言葉を撃とう！',
+        timeLimit: 25,
         gateId: 'v2b_gate1',
       },
       {

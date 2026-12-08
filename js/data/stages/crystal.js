@@ -77,10 +77,10 @@ export const CRYSTAL_STAGES = {
     width: 3100,
     startX: 60,
     objects: [
-      // Area 1: What is 5 + 3?
-      { id: 'cr2_n6', type: 'number_target', num: 6, x: 300, y: G - 62, w: 44, h: 44 },
-      { id: 'cr2_n8', type: 'number_target', num: 8, x: 460, y: G - 122, w: 44, h: 44 },
-      { id: 'cr2_n9', type: 'number_target', num: 9, x: 620, y: G - 62, w: 44, h: 44 },
+      // Area 1: Subtraction! What is 8 - 3?
+      { id: 'cr2_n4', type: 'number_target', num: 4, x: 300, y: G - 62, w: 44, h: 44 },
+      { id: 'cr2_n5', type: 'number_target', num: 5, x: 460, y: G - 122, w: 44, h: 44 },
+      { id: 'cr2_n7', type: 'number_target', num: 7, x: 620, y: G - 62, w: 44, h: 44 },
       { id: 'cr2_gate1', type: 'gate', x: 840, y: G - 130, w: 34, h: 130, open: false },
 
       // Area 2: Stop the laser!
@@ -100,14 +100,14 @@ export const CRYSTAL_STAGES = {
     ],
     missions: [
       {
-        id: 'mcr2_math',
+        id: 'mcr2_sub',
         triggerX: 40,
         checkpointX: 60,
         type: 'shoot_number',
-        targetNum: 8,
-        text: 'What is 5 + 3?',
-        spokenText: 'What is five plus three?',
-        jp: '5 たす 3 はいくつ？ 正しい数字を撃とう！',
+        targetNum: 5,
+        text: 'What is 8 - 3?',
+        spokenText: 'What is eight minus three?',
+        jp: '8 ひく 3 はいくつ？ 正しい数字を撃とう！',
         timeLimit: 25,
         gateId: 'cr2_gate1',
       },

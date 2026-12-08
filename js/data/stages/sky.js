@@ -150,8 +150,10 @@ export const SKY_STAGES = {
     width: 3100,
     startX: 60,
     objects: [
-      // Area 1: Don't move!
-      { id: 'k2b_c1', type: 'coin', x: 240, y: G - 56, w: 24, h: 24 },
+      // Area 1: Opposite of DAY? (SUN / NIGHT / STAR)
+      { id: 'k2b_ch1', type: 'choice_target', label: 'SUN', x: 200, y: G - 62, w: 76, h: 42 },
+      { id: 'k2b_ch2', type: 'choice_target', label: 'NIGHT', x: 350, y: G - 124, w: 76, h: 42 },
+      { id: 'k2b_ch3', type: 'choice_target', label: 'STAR', x: 500, y: G - 62, w: 76, h: 42 },
       { id: 'k2b_gate1', type: 'gate', x: 640, y: G - 130, w: 34, h: 130, open: false },
 
       // Area 2: Shoot the circle! (Square / Circle / Triangle)
@@ -171,14 +173,15 @@ export const SKY_STAGES = {
     enemies: [],
     missions: [
       {
-        id: 'mk2b_freeze',
+        id: 'mk2b_opp_day',
         triggerX: 40,
         checkpointX: 60,
-        type: 'dont_move',
-        holdSeconds: 3,
-        text: "Don't move!",
-        jp: '3びょう間じっと止まろう！',
-        timeLimit: 20,
+        type: 'shoot_choice',
+        targetLabel: 'NIGHT',
+        text: 'Opposite of DAY?',
+        spokenText: 'What is the opposite of day?',
+        jp: 'DAY（ひる）の反対の言葉を撃とう！',
+        timeLimit: 25,
         gateId: 'k2b_gate1',
       },
       {

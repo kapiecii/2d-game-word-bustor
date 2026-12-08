@@ -80,8 +80,10 @@ export const CANDY_STAGES = {
     width: 3150,
     startX: 60,
     objects: [
-      // Area 1: Shoot the big slime!
-      { id: 'cc2_1', type: 'coin', x: 240, y: G - 56, w: 24, h: 24 },
+      // Area 1: Opposite of BIG? (SMALL / TALL / RED)
+      { id: 'c2_ch1', type: 'choice_target', label: 'TALL', x: 260, y: G - 62, w: 76, h: 42 },
+      { id: 'c2_ch2', type: 'choice_target', label: 'SMALL', x: 460, y: G - 124, w: 76, h: 42 },
+      { id: 'c2_ch3', type: 'choice_target', label: 'RED', x: 660, y: G - 62, w: 76, h: 42 },
       { id: 'cgate2_1', type: 'gate', x: 900, y: G - 130, w: 34, h: 130, open: false },
 
       // Area 2: Shoot red, then green!
@@ -104,16 +106,15 @@ export const CANDY_STAGES = {
     ],
     missions: [
       {
-        id: 'mc2_big',
+        id: 'mc2_opp_big',
         triggerX: 40,
         checkpointX: 60,
-        type: 'defeat_enemy_type',
-        targetId: 'ce_big',
-        forbiddenIds: ['ce_small'],
-        targetCount: 1,
-        text: 'Shoot the big slime!',
-        jp: '大きいスライムを撃とう！（小さい方は撃たないで）',
-        timeLimit: 30,
+        type: 'shoot_choice',
+        targetLabel: 'SMALL',
+        text: 'Opposite of BIG?',
+        spokenText: 'What is the opposite of big?',
+        jp: 'BIG（おおきい）の反対の言葉を撃とう！',
+        timeLimit: 25,
         gateId: 'cgate2_1',
       },
       {

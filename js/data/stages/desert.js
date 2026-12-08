@@ -163,8 +163,10 @@ export const DESERT_STAGES = {
     width: 3100,
     startX: 60,
     objects: [
-      // Area 1: Shoot the big slime!
-      { id: 'd2b_c1', type: 'coin', x: 260, y: G - 56, w: 24, h: 24 },
+      // Area 1: Opposite of HOT! (COLD / FAST / BIG)
+      { id: 'd2b_ch1', type: 'choice_target', label: 'FAST', x: 280, y: G - 62, w: 74, h: 42 },
+      { id: 'd2b_ch2', type: 'choice_target', label: 'COLD', x: 460, y: G - 124, w: 74, h: 42 },
+      { id: 'd2b_ch3', type: 'choice_target', label: 'BIG', x: 640, y: G - 62, w: 74, h: 42 },
       { id: 'd2b_gate1', type: 'gate', x: 880, y: G - 130, w: 34, h: 130, open: false },
 
       // Area 2: Jump over the cactus!
@@ -188,16 +190,15 @@ export const DESERT_STAGES = {
     ],
     missions: [
       {
-        id: 'md2b_big',
+        id: 'md2b_opp_hot',
         triggerX: 40,
         checkpointX: 60,
-        type: 'defeat_enemy_type',
-        targetId: 'd2b_big',
-        forbiddenIds: ['d2b_small'],
-        targetCount: 1,
-        text: 'Shoot the big slime!',
-        jp: '大きいスライムを撃とう！（小さい方は撃たないで）',
-        timeLimit: 30,
+        type: 'shoot_choice',
+        targetLabel: 'COLD',
+        text: 'Opposite of HOT?',
+        spokenText: 'What is the opposite of hot?',
+        jp: 'HOT（あつい）の反対の言葉を撃とう！',
+        timeLimit: 25,
         gateId: 'd2b_gate1',
       },
       {

@@ -158,8 +158,10 @@ export const ROBOT_STAGES = {
       { id: 'r2b_sy', type: 'star', color: 'yellow', x: 1360, y: G - 48, w: 30, h: 30 },
       { id: 'r2b_gate2', type: 'gate', x: 1580, y: G - 130, w: 34, h: 130, open: false },
 
-      // Area 3: Shoot 2 robots!
-      { id: 'r2b_box', type: 'box', x: 1780, y: G - 48, w: 48, h: 48 },
+      // Area 3: Countdown! Shoot 3, 2, 1!
+      { id: 'r2b_n3', type: 'number_target', num: 3, resetOnFail: true, x: 1820, y: G - 62, w: 44, h: 44 },
+      { id: 'r2b_n2', type: 'number_target', num: 2, resetOnFail: true, x: 2000, y: G - 122, w: 44, h: 44 },
+      { id: 'r2b_n1', type: 'number_target', num: 1, resetOnFail: true, x: 2180, y: G - 62, w: 44, h: 44 },
       { id: 'r2b_gate3', type: 'gate', x: 2440, y: G - 130, w: 34, h: 130, open: false },
 
       // Goal
@@ -193,14 +195,15 @@ export const ROBOT_STAGES = {
         gateId: 'r2b_gate2',
       },
       {
-        id: 'mr2b_robots',
+        id: 'mr2b_countdown',
         triggerX: 1630,
         checkpointX: 1650,
-        type: 'defeat_enemy_type',
-        targetType: 'robot',
-        targetCount: 2,
-        text: 'Shoot 2 robots!',
-        jp: 'ロボットを2たい倒そう！',
+        type: 'sequence',
+        subType: 'shoot_numbers',
+        steps: [3, 2, 1],
+        text: 'Shoot 3, 2, 1!',
+        spokenText: 'Countdown! Shoot three, two, one!',
+        jp: 'カウントダウン！3 → 2 → 1 の順番に撃とう！',
         timeLimit: 30,
         gateId: 'r2b_gate3',
       },

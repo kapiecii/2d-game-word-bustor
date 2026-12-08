@@ -262,6 +262,19 @@ export class MissionManager {
     return false;
   }
 
+  onChoiceHit(choiceObj) {
+    if (!this.activeMission || this.activeMission.type !== 'shoot_choice') return false;
+    const expected = String(this.activeMission.targetLabel || '').toUpperCase();
+    const actual = String(choiceObj.label || '').toUpperCase();
+    if (actual === expected) {
+      choiceObj.activated = true;
+      this.completeActiveMission();
+      return true;
+    }
+    this.triggerFail('Wrong answer!');
+    return false;
+  }
+
   onShapeHit(shapeObj) {
     if (!this.activeMission || this.activeMission.type !== 'shoot_shape') return false;
     if (shapeObj.shape === this.activeMission.targetShape) {

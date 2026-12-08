@@ -156,10 +156,10 @@ export const OCEAN_STAGES = {
       { id: 'o2b_c2', type: 'coin', x: 380, y: G - 118, w: 24, h: 24 },
       { id: 'o2b_gate1', type: 'gate', x: 660, y: G - 130, w: 34, h: 130, open: false },
 
-      // Area 2: Get the key!
-      { id: 'o2b_box', type: 'box', x: 880, y: G - 48, w: 48, h: 48 },
-      { id: 'o2b_tree', type: 'tree', x: 1040, y: G - 125, w: 120, h: 26 },
-      { id: 'o2b_key', type: 'key', x: 1088, y: G - 165, w: 24, h: 28 },
+      // Area 2: Subtraction! What is 9 - 4?
+      { id: 'o2b_n4', type: 'number_target', num: 4, x: 860, y: G - 62, w: 44, h: 44 },
+      { id: 'o2b_n5', type: 'number_target', num: 5, x: 1040, y: G - 122, w: 44, h: 44 },
+      { id: 'o2b_n6', type: 'number_target', num: 6, x: 1220, y: G - 62, w: 44, h: 44 },
       { id: 'o2b_gate2', type: 'gate', x: 1420, y: G - 130, w: 34, h: 130, open: false },
 
       // Area 3: Dodge the shots!
@@ -186,13 +186,14 @@ export const OCEAN_STAGES = {
         gateId: 'o2b_gate1',
       },
       {
-        id: 'mo2b_key',
+        id: 'mo2b_sub',
         triggerX: 710,
         checkpointX: 730,
-        type: 'collect_key',
-        targetId: 'o2b_key',
-        text: 'Get the key!',
-        jp: '木の上のカギを取ろう！',
+        type: 'shoot_number',
+        targetNum: 5,
+        text: 'What is 9 - 4?',
+        spokenText: 'What is nine minus four?',
+        jp: '9 ひく 4 はいくつ？ 正しい数字を撃とう！',
         timeLimit: 25,
         gateId: 'o2b_gate2',
       },

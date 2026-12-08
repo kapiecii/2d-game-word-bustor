@@ -93,8 +93,10 @@ export const TOY_STAGES = {
       { id: 'ty2_tree', type: 'tree', x: 1260, y: G - 125, w: 120, h: 26 },
       { id: 'ty2_gate2', type: 'gate', x: 1600, y: G - 130, w: 34, h: 130, open: false },
 
-      // Area 3: Shoot 2 turrets!
-      { id: 'ty2_box2', type: 'box', x: 1840, y: G - 48, w: 48, h: 48 },
+      // Area 3: Phonics! Ball starts with...? (B / D / T)
+      { id: 'ty2_pb', type: 'letter_target', letter: 'B', x: 1840, y: G - 62, w: 44, h: 44 },
+      { id: 'ty2_pd', type: 'letter_target', letter: 'D', x: 2020, y: G - 122, w: 44, h: 44 },
+      { id: 'ty2_pt', type: 'letter_target', letter: 'T', x: 2200, y: G - 62, w: 44, h: 44 },
       { id: 'ty2_gate3', type: 'gate', x: 2500, y: G - 130, w: 34, h: 130, open: false },
 
       // Goal
@@ -129,15 +131,15 @@ export const TOY_STAGES = {
         gateId: 'ty2_gate2',
       },
       {
-        id: 'mty2_tur',
+        id: 'mty2_phonics_b',
         triggerX: 1650,
         checkpointX: 1670,
-        type: 'defeat_enemy_type',
-        targetType: 'turret',
-        targetCount: 2,
-        text: 'Shoot 2 turrets!',
-        jp: 'タレットを2たい倒そう！',
-        timeLimit: 30,
+        type: 'shoot_letter',
+        targetLetter: 'B',
+        text: 'Ball starts with...?',
+        spokenText: 'Ball starts with what letter?',
+        jp: 'Ball（ボール）の最初の文字を撃とう！',
+        timeLimit: 25,
         gateId: 'ty2_gate3',
       },
     ],

@@ -110,8 +110,10 @@ export const FOREST_STAGES = {
       { id: 'c2_2', type: 'coin', x: 908, y: G - 156, w: 24, h: 24 },
       { id: 'gate2_2', type: 'gate', x: 1440, y: G - 130, w: 34, h: 130, open: false },
 
-      // Area 3: Shoot the big slime! (Big vs Small slime)
-      { id: 'c2_3', type: 'coin', x: 1640, y: G - 62, w: 24, h: 24 },
+      // Area 3: Phonics! Apple starts with...? (A / B / C)
+      { id: 'f2_pa', type: 'letter_target', letter: 'A', x: 1680, y: G - 62, w: 44, h: 44 },
+      { id: 'f2_pb', type: 'letter_target', letter: 'B', x: 1840, y: G - 122, w: 44, h: 44 },
+      { id: 'f2_pc', type: 'letter_target', letter: 'C', x: 2000, y: G - 62, w: 44, h: 44 },
       { id: 'gate2_3', type: 'gate', x: 2220, y: G - 130, w: 34, h: 130, open: false },
 
       // Area 4: Break the rock! (Charge Shot)
@@ -155,16 +157,15 @@ export const FOREST_STAGES = {
         gateId: 'gate2_2',
       },
       {
-        id: 'm2_big_slime',
+        id: 'm2_phonics_a',
         triggerX: 1490,
         checkpointX: 1510,
-        type: 'defeat_enemy_type',
-        targetId: 'e_slime_big',
-        forbiddenIds: ['e_slime_small'],
-        targetCount: 1,
-        text: 'Shoot the big slime!',
-        jp: '大きいスライムを撃とう！（小さいスライムは撃たないで）',
-        timeLimit: 30,
+        type: 'shoot_letter',
+        targetLetter: 'A',
+        text: 'Apple starts with...?',
+        spokenText: 'Apple starts with what letter?',
+        jp: 'Apple（リンゴ）の最初の文字を撃とう！',
+        timeLimit: 25,
         gateId: 'gate2_3',
       },
       {

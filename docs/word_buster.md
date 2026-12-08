@@ -238,10 +238,10 @@
 
 1. **収集・基本アクション**: `"Get 3 coins!"` / `"Get the key!"` / `"Jump 3 times!"` / `"Shoot 5 times!"` / `"Use a big shot!"` / `"Jump and shoot 3 times!"`
 2. **位置・方向・前置詞**: `"Jump on the left box!"` / `"Shoot the high bat!"` / `"Get the coin under the tree!"` / `"Look left, then look right!"`
-3. **色・大きさ・形・数字・たし算の識別**: `"Shoot the red slime!"` / `"Shoot the big slime!"` / `"Get the blue star!"` / `"Shoot the green switch!"` / `"Shoot the triangle!"` / `"Shoot number 5!"` / `"What is 2 + 3?"`
-4. **イラスト英単語・スペル**: `"Shoot the apple!"`（🍎/🍌/🍇等から絵を識別） / `"Shoot the moon!"` / `"Shoot the fish!"` / `"Shoot A, B, C!"` / `"Spell CAT!"` / `"Spell DOG!"` / `"Spell SUN!"`
+3. **色・大きさ・形・数字・計算・比較の識別**: `"Shoot the red slime!"` / `"Shoot the big slime!"` / `"Get the blue star!"` / `"Shoot the green switch!"` / `"Shoot the triangle!"` / `"Shoot number 5!"` / `"What is 2 + 3?"` / `"What is 9 - 4?"` / `"Shoot the biggest number!"` / `"Shoot the smallest number!"`
+4. **イラスト英単語・スペル・フォニックス・反対語**: `"Shoot the apple!"`（絵の識別） / `"Shoot A, B, C!"` / `"Spell CAT!"` / `"Apple starts with...?"`（頭文字フォニックス） / `"Opposite of HOT?"`（反対語クイズ：`COLD` / `SMALL` / `NIGHT` / `DOWN`）
 5. **ルール・回避（キープ・禁止系）**: `"Don't move!"`（3秒静止） / `"Don't jump! Go to the gate!"`（ジャンプ禁止進行） / `"Stay on the tree!"`（3秒滞在） / `"Dodge the shots!"`（5秒回避）
-6. **順番（2〜3ステップ）**: `"Jump on the box, then the tree!"` / `"Shoot red, then blue!"` / `"Shoot 1, 2, 3!"`
+6. **順番・カウントダウン（2〜3ステップ）**: `"Jump on the box, then the tree!"` / `"Shoot red, then blue!"` / `"Shoot 1, 2, 3!"` / `"Shoot 3, 2, 1!"`
 7. **ワールド固有ギミック**: `"Break the rock!"`（岩破壊） / `"Jump over the cactus!"`（砂漠のサボテン） / `"Break the ice!"`（雪原の氷） / `"Stop the laser!"`（ロボット工場のレーザー停止）
 
 ### 6.4 ライフ・制限時間・成功／失敗時の処理

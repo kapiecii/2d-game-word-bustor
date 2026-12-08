@@ -89,8 +89,10 @@ export const PIRATE_STAGES = {
       { id: 'pi2_c1', type: 'coin', x: 1080, y: G - 42, w: 24, h: 24 },
       { id: 'pi2_gate2', type: 'gate', x: 1420, y: G - 130, w: 34, h: 130, open: false },
 
-      // Area 3: Shoot 3 bats!
-      { id: 'pi2_tree', type: 'tree', x: 1680, y: G - 115, w: 120, h: 26 },
+      // Area 3: Shoot the smallest number! (7, 2, 9)
+      { id: 'pi2_n7', type: 'number_target', num: 7, x: 1780, y: G - 62, w: 44, h: 44 },
+      { id: 'pi2_n2', type: 'number_target', num: 2, x: 1980, y: G - 122, w: 44, h: 44 },
+      { id: 'pi2_n9', type: 'number_target', num: 9, x: 2180, y: G - 62, w: 44, h: 44 },
       { id: 'pi2_gate3', type: 'gate', x: 2500, y: G - 130, w: 34, h: 130, open: false },
 
       // Goal
@@ -125,15 +127,14 @@ export const PIRATE_STAGES = {
         gateId: 'pi2_gate2',
       },
       {
-        id: 'mpi2_bats',
+        id: 'mpi2_smallest',
         triggerX: 1470,
         checkpointX: 1490,
-        type: 'defeat_enemy_type',
-        targetType: 'bat',
-        targetCount: 3,
-        text: 'Shoot 3 bats!',
-        jp: 'コウモリを3びき撃とう！',
-        timeLimit: 35,
+        type: 'shoot_number',
+        targetNum: 2,
+        text: 'Shoot the smallest number!',
+        jp: 'いちばん小さい数字（SMALLEST）を撃とう！',
+        timeLimit: 25,
         gateId: 'pi2_gate3',
       },
     ],

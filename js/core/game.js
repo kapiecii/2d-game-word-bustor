@@ -549,6 +549,15 @@ export class Game {
             this.spawnFloatingText(`${obj.word.toUpperCase()}!`, obj.x + obj.w / 2, obj.y - 10, '#45f28f');
             this.spawnBurst(obj.x + obj.w / 2, obj.y + obj.h / 2, '#45f28f', 10);
           }
+        } else if (obj.type === 'choice_target' && !obj.activated && rectsOverlap(b, obj)) {
+          b.alive = false;
+          const ok = this.missionManager.onChoiceHit(obj);
+          if (ok) {
+            this.audio.gateOpen();
+            this.speech.speak(`${obj.label}!`, 2);
+            this.spawnFloatingText(`${String(obj.label).toUpperCase()}!`, obj.x + obj.w / 2, obj.y - 10, '#45f28f');
+            this.spawnBurst(obj.x + obj.w / 2, obj.y + obj.h / 2, '#45f28f', 10);
+          }
         } else if ((obj.type === 'box' || obj.type === 'gate' || (obj.type === 'laser' && obj.active !== false)) && rectsOverlap(b, obj)) {
           if (!b.charged) b.alive = false;
         }

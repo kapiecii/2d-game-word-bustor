@@ -522,6 +522,18 @@ export function drawWorldObjects(ctx, objects, cameraX, time) {
       ctx.textBaseline = 'middle';
       ctx.fillText(obj.icon || '?', sx + obj.w / 2, sy + obj.h / 2 + 2);
       ctx.textBaseline = 'alphabetic';
+    } else if (obj.type === 'choice_target') {
+      ctx.fillStyle = obj.activated ? '#45d17a' : '#213257';
+      ctx.fillRect(sx, sy, obj.w, obj.h);
+      ctx.strokeStyle = obj.activated ? '#98f5b8' : '#ffd24c';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(sx + 1.5, sy + 1.5, obj.w - 3, obj.h - 3);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 15px "Trebuchet MS", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(obj.label || '').toUpperCase(), sx + obj.w / 2, sy + obj.h / 2 + 1);
+      ctx.textBaseline = 'alphabetic';
     } else if (obj.type === 'box') {
       ctx.fillStyle = '#b07232';
       ctx.fillRect(sx, sy, obj.w, obj.h);
