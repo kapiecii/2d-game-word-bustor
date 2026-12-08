@@ -32,6 +32,7 @@ export const NINJA_STAGES = {
     enemies: [
       { id: 'ni1_r1', type: 'robot', word: 'Robot', x: 2020, y: G - 24, patrolRange: 80, hp: 2 },
       { id: 'ni1_r2', type: 'robot', word: 'Robot', x: 2260, y: G - 24, patrolRange: 80, hp: 2 },
+      { id: 'ni1_nj1', type: 'ninja_bot', word: 'Shadow Ninja', x: 780, y: G - 32, patrolRange: 95, hp: 2, shootInterval: 2.0 },
     ],
     missions: [
       {
@@ -102,6 +103,7 @@ export const NINJA_STAGES = {
     ],
     enemies: [
       { id: 'ni2_b1', type: 'bat', word: 'Bat', x: 2620, y: G - 150, patrolRange: 85, hp: 1 },
+      { id: 'ni2_nj1', type: 'ninja_bot', word: 'Red Ninja', x: 1120, y: G - 32, patrolRange: 95, hp: 2, shootInterval: 1.9 },
     ],
     missions: [
       {

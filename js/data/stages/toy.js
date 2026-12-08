@@ -35,6 +35,7 @@ export const TOY_STAGES = {
     ],
     enemies: [
       { id: 'ty1_r1', type: 'robot', word: 'Robot', x: 2660, y: G - 24, patrolRange: 80, hp: 2 },
+      { id: 'ty1_hop1', type: 'hopper', word: 'Toy Frog', x: 900, y: G - 26, patrolRange: 85, hp: 2 },
     ],
     missions: [
       {
@@ -105,6 +106,7 @@ export const TOY_STAGES = {
     enemies: [
       { id: 'ty2_t1', type: 'turret', word: 'Turret', x: 2100, y: G - 26, hp: 2, shootInterval: 1.9 },
       { id: 'ty2_t2', type: 'turret', word: 'Turret', x: 2340, y: G - 26, hp: 2, shootInterval: 1.8 },
+      { id: 'ty2_dr1', type: 'drone', word: 'Toy Drone', x: 1120, y: G - 175, patrolRange: 90, hp: 2, shootInterval: 2.2 },
     ],
     missions: [
       {

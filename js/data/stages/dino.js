@@ -34,6 +34,7 @@ export const DINO_STAGES = {
     enemies: [
       { id: 'di1_bh', type: 'bat', word: 'High Bat', heightTag: 'high', x: 2000, y: G - 210, patrolRange: 85, hp: 1 },
       { id: 'di1_bl', type: 'bat', word: 'Low Bat', heightTag: 'low', x: 2020, y: G - 68, patrolRange: 85, hp: 1 },
+      { id: 'di1_hop1', type: 'hopper', word: 'Dino Frog', x: 860, y: G - 26, patrolRange: 90, hp: 2 },
     ],
     missions: [
       {
@@ -99,7 +100,10 @@ export const DINO_STAGES = {
       { id: 'di2_c2', type: 'coin', x: 2620, y: G - 76, w: 24, h: 24 },
       { id: 'di2_goal', type: 'goal', x: 2900, y: G - 120, w: 56, h: 120 },
     ],
-    enemies: [],
+    enemies: [
+      { id: 'di2_hop1', type: 'hopper', word: 'Jungle Hopper', x: 960, y: G - 26, patrolRange: 90, hp: 2 },
+      { id: 'di2_crab1', type: 'crab', word: 'Fossil Crab', x: 1780, y: G - 24, patrolRange: 95, hp: 2 },
+    ],
     missions: [
       {
         id: 'mdi2_rock',

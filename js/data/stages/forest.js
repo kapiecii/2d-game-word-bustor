@@ -41,6 +41,7 @@ export const FOREST_STAGES = {
     enemies: [
       { id: 'e_blue1', type: 'blue_slime', word: 'Blue Slime', x: 2200, y: G - 24, patrolRange: 70, hp: 2 },
       { id: 'e_red1', type: 'red_slime', word: 'Red Slime', x: 2460, y: G - 24, patrolRange: 80, hp: 2 },
+      { id: 'f1_hop1', type: 'hopper', word: 'Green Frog', x: 560, y: G - 26, patrolRange: 75, hp: 2 },
     ],
     missions: [
       {
@@ -213,6 +214,7 @@ export const FOREST_STAGES = {
     ],
     enemies: [
       { id: 'f2b_bat1', type: 'bat', word: 'Bat', x: 2560, y: G - 150, patrolRange: 90, hp: 1 },
+      { id: 'f2b_hop1', type: 'hopper', word: 'Green Frog', x: 940, y: G - 26, patrolRange: 85, hp: 2 },
     ],
     missions: [
       {

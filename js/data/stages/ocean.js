@@ -34,6 +34,8 @@ export const OCEAN_STAGES = {
     enemies: [
       { id: 'oe_big', type: 'red_slime', word: 'Big Slime', sizeTag: 'big', scale: 1.75, x: 1880, y: G - 24, patrolRange: 70, hp: 3 },
       { id: 'oe_small', type: 'blue_slime', word: 'Small Slime', sizeTag: 'small', scale: 0.75, x: 2140, y: G - 24, patrolRange: 70, hp: 1 },
+      { id: 'o1_crab1', type: 'crab', word: 'Red Crab', x: 580, y: G - 24, patrolRange: 90, hp: 2 },
+      { id: 'o1_crab2', type: 'crab', word: 'Beach Crab', x: 1580, y: G - 24, patrolRange: 95, hp: 2 },
     ],
     missions: [
       {
@@ -172,6 +174,7 @@ export const OCEAN_STAGES = {
     ],
     enemies: [
       { id: 'o2b_tur1', type: 'turret', word: 'Turret', x: 2180, y: G - 26, hp: 3, shootInterval: 1.7 },
+      { id: 'o2b_crab1', type: 'crab', word: 'Sea Crab', x: 1020, y: G - 24, patrolRange: 95, hp: 2 },
     ],
     missions: [
       {

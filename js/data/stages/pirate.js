@@ -34,6 +34,8 @@ export const PIRATE_STAGES = {
     ],
     enemies: [
       { id: 'pi1_b1', type: 'bat', word: 'Bat', x: 2640, y: G - 150, patrolRange: 85, hp: 1 },
+      { id: 'pi1_crab1', type: 'crab', word: 'Pirate Crab', x: 920, y: G - 24, patrolRange: 95, hp: 2 },
+      { id: 'pi1_kn1', type: 'knight', word: 'Captain Guard', x: 1760, y: G - 34, patrolRange: 90, hp: 3 },
     ],
     missions: [
       {
@@ -165,6 +167,7 @@ export const PIRATE_STAGES = {
     ],
     enemies: [
       { id: 'pi2b_r1', type: 'robot', word: 'Robot', x: 2080, y: G - 24, patrolRange: 80, hp: 2 },
+      { id: 'pi2b_crab1', type: 'crab', word: 'Deck Crab', x: 1040, y: G - 24, patrolRange: 95, hp: 2 },
     ],
     missions: [
       {

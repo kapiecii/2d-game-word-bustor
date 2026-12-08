@@ -33,6 +33,7 @@ export const SKY_STAGES = {
       { id: 'ke_bat1', type: 'bat', word: 'Bat', x: 1780, y: G - 150, patrolRange: 85, hp: 1 },
       { id: 'ke_bat2', type: 'bat', word: 'Bat', x: 2000, y: G - 115, patrolRange: 85, hp: 1 },
       { id: 'ke_bat3', type: 'bat', word: 'Bat', x: 2220, y: G - 165, patrolRange: 85, hp: 1 },
+      { id: 'k1_dr1', type: 'drone', word: 'Cloud Drone', x: 820, y: G - 180, patrolRange: 95, hp: 2, shootInterval: 2.3 },
     ],
     missions: [
       {
@@ -170,7 +171,10 @@ export const SKY_STAGES = {
       { id: 'k2b_c2', type: 'coin', x: 2560, y: G - 76, w: 24, h: 24 },
       { id: 'k2b_goal', type: 'goal', x: 2900, y: G - 120, w: 56, h: 120 },
     ],
-    enemies: [],
+    enemies: [
+      { id: 'k2b_dr1', type: 'drone', word: 'Sky Drone', x: 980, y: G - 175, patrolRange: 95, hp: 2, shootInterval: 2.1 },
+      { id: 'k2b_gh1', type: 'ghost', word: 'Cloud Ghost', x: 1860, y: G - 150, patrolRange: 90, hp: 2 },
+    ],
     missions: [
       {
         id: 'mk2b_opp_day',

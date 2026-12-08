@@ -32,6 +32,8 @@ export const CASTLE_STAGES = {
     ],
     enemies: [
       { id: 'ca1_r1', type: 'robot', word: 'Robot', x: 2620, y: G - 24, patrolRange: 80, hp: 2 },
+      { id: 'ca1_kn1', type: 'knight', word: 'Castle Knight', x: 880, y: G - 34, patrolRange: 95, hp: 3 },
+      { id: 'ca1_gh1', type: 'ghost', word: 'Castle Ghost', x: 1620, y: G - 155, patrolRange: 90, hp: 2 },
     ],
     missions: [
       {
@@ -101,6 +103,7 @@ export const CASTLE_STAGES = {
     enemies: [
       { id: 'ca2_t1', type: 'turret', word: 'Turret', x: 2120, y: G - 26, hp: 2, shootInterval: 2.0 },
       { id: 'ca2_t2', type: 'turret', word: 'Turret', x: 2360, y: G - 26, hp: 2, shootInterval: 1.9 },
+      { id: 'ca2_kn1', type: 'knight', word: 'Dark Knight', x: 1120, y: G - 34, patrolRange: 95, hp: 3 },
     ],
     missions: [
       {

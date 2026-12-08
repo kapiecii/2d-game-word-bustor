@@ -30,7 +30,10 @@ export const CRYSTAL_STAGES = {
       { id: 'cr1_c1', type: 'coin', x: 2640, y: G - 76, w: 24, h: 24 },
       { id: 'cr1_goal', type: 'goal', x: 2900, y: G - 120, w: 56, h: 120 },
     ],
-    enemies: [],
+    enemies: [
+      { id: 'cr1_gh1', type: 'ghost', word: 'Crystal Ghost', x: 960, y: G - 155, patrolRange: 95, hp: 2 },
+      { id: 'cr1_kn1', type: 'knight', word: 'Crystal Knight', x: 1760, y: G - 34, patrolRange: 95, hp: 3 },
+    ],
     missions: [
       {
         id: 'mcr1_gem',
@@ -162,6 +165,7 @@ export const CRYSTAL_STAGES = {
     ],
     enemies: [
       { id: 'cr2b_t1', type: 'turret', word: 'Turret', x: 2300, y: G - 26, hp: 3, shootInterval: 1.5 },
+      { id: 'cr2b_nj1', type: 'ninja_bot', word: 'Crystal Ninja', x: 1140, y: G - 32, patrolRange: 95, hp: 2, shootInterval: 1.9 },
     ],
     missions: [
       {

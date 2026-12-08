@@ -35,6 +35,7 @@ export const CANDY_STAGES = {
     ],
     enemies: [
       { id: 'ce_slime1', type: 'red_slime', word: 'Red Slime', x: 2560, y: G - 24, patrolRange: 80, hp: 2 },
+      { id: 'c1_hop1', type: 'hopper', word: 'Candy Frog', x: 860, y: G - 26, patrolRange: 85, hp: 2 },
     ],
     missions: [
       {
@@ -172,6 +173,7 @@ export const CANDY_STAGES = {
       { id: 'c2b_bat1', type: 'bat', word: 'Bat', x: 1820, y: G - 150, patrolRange: 85, hp: 1 },
       { id: 'c2b_bat2', type: 'bat', word: 'Bat', x: 2040, y: G - 115, patrolRange: 85, hp: 1 },
       { id: 'c2b_bat3', type: 'bat', word: 'Bat', x: 2260, y: G - 165, patrolRange: 85, hp: 1 },
+      { id: 'c2b_nj1', type: 'ninja_bot', word: 'Candy Ninja', x: 1100, y: G - 32, patrolRange: 90, hp: 2, shootInterval: 2.2 },
     ],
     missions: [
       {

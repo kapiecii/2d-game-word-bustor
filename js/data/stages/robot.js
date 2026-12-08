@@ -34,6 +34,7 @@ export const ROBOT_STAGES = {
       { id: 're_rob1', type: 'robot', word: 'Robot', x: 560, y: G - 24, patrolRange: 80, hp: 2 },
       { id: 're_rob2', type: 'robot', word: 'Robot', x: 780, y: G - 24, patrolRange: 80, hp: 2 },
       { id: 're_tur1', type: 'turret', word: 'Turret', x: 2520, y: G - 26, hp: 2, shootInterval: 2.0 },
+      { id: 'r1_dr1', type: 'drone', word: 'Sky Drone', x: 1580, y: G - 170, patrolRange: 90, hp: 2, shootInterval: 2.3 },
     ],
     missions: [
       {
@@ -100,6 +101,7 @@ export const ROBOT_STAGES = {
     ],
     enemies: [
       { id: 're_tur2', type: 'turret', word: 'Turret', x: 2380, y: G - 26, hp: 3, shootInterval: 1.7 },
+      { id: 'r2_dr1', type: 'drone', word: 'Sky Drone', x: 1120, y: G - 175, patrolRange: 95, hp: 2, shootInterval: 2.1 },
     ],
     missions: [
       {

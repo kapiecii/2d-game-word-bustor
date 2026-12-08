@@ -31,6 +31,7 @@ export const GHOST_STAGES = {
       { id: 'gh1_b1', type: 'bat', word: 'Bat', x: 1080, y: G - 150, patrolRange: 85, hp: 1 },
       { id: 'gh1_b2', type: 'bat', word: 'Bat', x: 1300, y: G - 115, patrolRange: 85, hp: 1 },
       { id: 'gh1_b3', type: 'bat', word: 'Bat', x: 1500, y: G - 165, patrolRange: 85, hp: 1 },
+      { id: 'gh1_gh1', type: 'ghost', word: 'Spooky Ghost', x: 2040, y: G - 150, patrolRange: 95, hp: 2 },
     ],
     missions: [
       {
@@ -166,7 +167,10 @@ export const GHOST_STAGES = {
       // Goal
       { id: 'gh2b_goal', type: 'goal', x: 2900, y: G - 120, w: 56, h: 120 },
     ],
-    enemies: [],
+    enemies: [
+      { id: 'gh2b_gh1', type: 'ghost', word: 'Phantom', x: 1020, y: G - 150, patrolRange: 95, hp: 2 },
+      { id: 'gh2b_kn1', type: 'knight', word: 'Ghost Knight', x: 1860, y: G - 34, patrolRange: 90, hp: 3 },
+    ],
     missions: [
       {
         id: 'mgh2b_abc',

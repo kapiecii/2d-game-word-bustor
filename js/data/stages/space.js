@@ -31,6 +31,7 @@ export const SPACE_STAGES = {
     enemies: [
       { id: 'sp1_r1', type: 'robot', word: 'Robot', x: 2020, y: G - 24, patrolRange: 80, hp: 2 },
       { id: 'sp1_r2', type: 'robot', word: 'Robot', x: 2260, y: G - 24, patrolRange: 80, hp: 2 },
+      { id: 'sp1_dr1', type: 'drone', word: 'Space Drone', x: 960, y: G - 180, patrolRange: 95, hp: 2, shootInterval: 2.1 },
     ],
     missions: [
       {
@@ -97,6 +98,7 @@ export const SPACE_STAGES = {
     ],
     enemies: [
       { id: 'sp2_tur1', type: 'turret', word: 'Turret', x: 2240, y: G - 26, hp: 3, shootInterval: 1.6 },
+      { id: 'sp2_gh1', type: 'ghost', word: 'Star Ghost', x: 1260, y: G - 150, patrolRange: 95, hp: 2 },
     ],
     missions: [
       {

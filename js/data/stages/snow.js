@@ -36,6 +36,7 @@ export const SNOW_STAGES = {
       { id: 'se_bat1', type: 'bat', word: 'Bat', x: 1140, y: G - 150, patrolRange: 90, hp: 1 },
       { id: 'se_bat2', type: 'bat', word: 'Bat', x: 1360, y: G - 115, patrolRange: 90, hp: 1 },
       { id: 'se_robot1', type: 'robot', word: 'Robot', x: 2500, y: G - 24, patrolRange: 80, hp: 2 },
+      { id: 's1_kn1', type: 'knight', word: 'Ice Knight', x: 1840, y: G - 34, patrolRange: 90, hp: 3 },
     ],
     missions: [
       {
@@ -106,6 +107,7 @@ export const SNOW_STAGES = {
     ],
     enemies: [
       { id: 'se_robot2', type: 'robot', word: 'Robot', x: 600, y: G - 24, patrolRange: 95, hp: 2 },
+      { id: 's2_kn1', type: 'knight', word: 'Ice Knight', x: 1620, y: G - 34, patrolRange: 95, hp: 3 },
     ],
     missions: [
       {

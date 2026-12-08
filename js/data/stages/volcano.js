@@ -35,6 +35,7 @@ export const VOLCANO_STAGES = {
     enemies: [
       { id: 've_rob1', type: 'robot', word: 'Robot', x: 2200, y: G - 24, patrolRange: 80, hp: 2 },
       { id: 've_rob2', type: 'robot', word: 'Robot', x: 2460, y: G - 24, patrolRange: 80, hp: 2 },
+      { id: 'v1_kn1', type: 'knight', word: 'Lava Knight', x: 1120, y: G - 34, patrolRange: 90, hp: 3 },
     ],
     missions: [
       {
@@ -112,6 +113,7 @@ export const VOLCANO_STAGES = {
     ],
     enemies: [
       { id: 've_tur1', type: 'turret', word: 'Turret', x: 1420, y: G - 26, hp: 3, shootInterval: 1.6 },
+      { id: 'v2_nj1', type: 'ninja_bot', word: 'Fire Ninja', x: 2120, y: G - 32, patrolRange: 95, hp: 2, shootInterval: 2.1 },
     ],
     missions: [
       {

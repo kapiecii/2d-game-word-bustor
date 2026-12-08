@@ -38,7 +38,10 @@ export const DESERT_STAGES = {
       { id: 'dc8', type: 'coin', x: 2920, y: G - 62, w: 24, h: 24 },
       { id: 'dgoal1', type: 'goal', x: 3080, y: G - 120, w: 56, h: 120 },
     ],
-    enemies: [],
+    enemies: [
+      { id: 'd1_crab1', type: 'crab', word: 'Sand Crab', x: 540, y: G - 24, patrolRange: 90, hp: 2 },
+      { id: 'd1_hop1', type: 'hopper', word: 'Desert Hopper', x: 1700, y: G - 26, patrolRange: 85, hp: 2 },
+    ],
     missions: [
       {
         id: 'md1_cactus',
@@ -118,6 +121,7 @@ export const DESERT_STAGES = {
     ],
     enemies: [
       { id: 'de_turret1', type: 'turret', word: 'Turret', x: 2100, y: G - 26, hp: 3, shootInterval: 1.8 },
+      { id: 'd2_crab1', type: 'crab', word: 'Sand Crab', x: 960, y: G - 24, patrolRange: 95, hp: 2 },
     ],
     missions: [
       {

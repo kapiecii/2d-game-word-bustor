@@ -617,6 +617,156 @@ const TURRET_GRID = [
   '.DDDDDDDDDD.',
 ];
 
+// Frog / Hopper (12x8)
+const HOPPER_FRAME_0 = [
+  '..GG....GG..',
+  '.GWEG..GWEG.',
+  '.GGGGGGGGGG.',
+  'GGHHHHHHHHGG',
+  'GGGGDDDDGGGG',
+  '.GGYYYYYYGG.',
+  'DDD.GGGG.DDD',
+  'DD........DD',
+];
+
+const HOPPER_FRAME_1 = [
+  '..GG....GG..',
+  '.GWEG..GWEG.',
+  '.GGGGGGGGGG.',
+  'GGHHHHHHHHGG',
+  '.GGYYYYYYGG.',
+  '..GGGGGGGG..',
+  '.DD..GG..DD.',
+  'D..........D',
+];
+
+// Ghost (12x10)
+const GHOST_FRAME_0 = [
+  '....WWWW....',
+  '..WWCCCCWW..',
+  '.WWWWWWWWWW.',
+  '.WWEEWWEEWW.',
+  'WWWEKWWKEWWW',
+  'WWWWWWWWWWWW',
+  'WWWWPPPPWWWW',
+  'WWWWWWWWWWWW',
+  'WW.WW..WW.WW',
+  'W...W..W...W',
+];
+
+const GHOST_FRAME_1 = [
+  '....WWWW....',
+  '..WWCCCCWW..',
+  '.WWWWWWWWWW.',
+  '.WWEEWWEEWW.',
+  'WWWEKWWKEWWW',
+  'WWWWWWWWWWWW',
+  'WWWWPPPPWWWW',
+  'WWWWWWWWWWWW',
+  '.WW.WWWW.WW.',
+  '..W..WW..W..',
+];
+
+// Crab (12x8)
+const CRAB_FRAME_0 = [
+  'RR........RR',
+  'RHR..OO..RHR',
+  '.RR.OOOO.RR.',
+  '..ROOOOOOR..',
+  '.RROWOOWORR.',
+  '.RROEOOEORR.',
+  '..DDDDDDDD..',
+  '.DD.DD.DD.DD',
+];
+
+const CRAB_FRAME_1 = [
+  '.RR......RR.',
+  'RHR..OO..RHR',
+  'RR..OOOO..RR',
+  '..ROOOOOOR..',
+  '.RROWOOWORR.',
+  '.RROEOOEORR.',
+  '..DDDDDDDD..',
+  'DD..DD..DD..',
+];
+
+// Sky Drone (12x8)
+const DRONE_FRAME_0 = [
+  'CCC..YY..CCC',
+  '.....YY.....',
+  '..DDDDDDDD..',
+  '.DYYYYYYYYD.',
+  'DDYDRRRRDYDD',
+  '.DYYYYYYYYD.',
+  '..DDDDDDDD..',
+  '...C....C...',
+];
+
+const DRONE_FRAME_1 = [
+  '..CCCYYCCC..',
+  '.....YY.....',
+  '..DDDDDDDD..',
+  '.DYYYYYYYYD.',
+  'DDYDRYYRDYDD',
+  '.DYYYYYYYYD.',
+  '..DDDDDDDD..',
+  '...C....C...',
+];
+
+// Shield Knight (12x10)
+const KNIGHT_FRAME_0 = [
+  '....RRRR....',
+  '...RRRRRR...',
+  '..GGGGGGGG..',
+  '.GLLDDDDLLG.',
+  'BBGDYYYYDGG.',
+  'BBGGGGGGGGG.',
+  'BBYGGGGGGGG.',
+  'BBGGGGGGGGG.',
+  '...DD..DD...',
+  '..DDD..DDD..',
+];
+
+const KNIGHT_FRAME_1 = [
+  '...RRRR.....',
+  '...RRRRRR...',
+  '..GGGGGGGG..',
+  '.GLLDDDDLLG.',
+  'BBGDYYYYDGG.',
+  'BBGGGGGGGGG.',
+  'BBYGGGGGGGG.',
+  'BBGGGGGGGGG.',
+  '..DD....DD..',
+  '.DDD....DDD.',
+];
+
+// Shadow Ninja (12x10)
+const NINJA_FRAME_0 = [
+  '...DDDDDD...',
+  '..DRRRRRRD..',
+  '..DDSSSSDD..',
+  '..DSEDDESD..',
+  '..DDDDDDDD..',
+  '.DDRRRRRRDD.',
+  '..DDDDDD..RR',
+  '..DDYDDY....',
+  '...DD..DD...',
+  '..DD....DD..',
+];
+
+const NINJA_FRAME_1 = [
+  '...DDDDDD...',
+  '..DRRRRRRD..',
+  '..DDSSSSDD..',
+  '..DSEDDESD..',
+  '..DDDDDDDD..',
+  '.DDRRRRRRDD.',
+  '..DDDDDD.RRR',
+  '..DDYDDY....',
+  '..DD....DD..',
+  '...DD..DD...',
+];
+
 export function getEnemySprite(type, frame = 0, flipX = false, scale = 3) {
   if (type === 'red_slime') {
     return getSprite(
@@ -651,6 +801,66 @@ export function getEnemySprite(type, frame = 0, flipX = false, scale = 3) {
       'enemy_turret',
       TURRET_GRID,
       { G: '#6c7a96', L: '#a3b3cf', D: '#2d374c', R: '#ff4d4f', C: '#445473' },
+      scale,
+      flipX
+    );
+  }
+  if (type === 'hopper') {
+    const grid = frame % 2 === 0 ? HOPPER_FRAME_0 : HOPPER_FRAME_1;
+    return getSprite(
+      `enemy_hopper_${frame % 2}`,
+      grid,
+      { G: '#2dc653', H: '#80ed99', D: '#1b4332', Y: '#d8f3dc', W: '#ffffff', E: '#111626' },
+      scale,
+      flipX
+    );
+  }
+  if (type === 'ghost') {
+    const grid = frame % 2 === 0 ? GHOST_FRAME_0 : GHOST_FRAME_1;
+    return getSprite(
+      `enemy_ghost_${frame % 2}`,
+      grid,
+      { W: '#eef6ff', C: '#a8dadc', E: '#1b263b', K: '#4cc9f0', P: '#ff99c8' },
+      scale,
+      flipX
+    );
+  }
+  if (type === 'crab') {
+    const grid = frame % 2 === 0 ? CRAB_FRAME_0 : CRAB_FRAME_1;
+    return getSprite(
+      `enemy_crab_${frame % 2}`,
+      grid,
+      { R: '#e63946', H: '#ff9f1c', O: '#f77f00', D: '#9d0208', W: '#ffffff', E: '#111626' },
+      scale,
+      flipX
+    );
+  }
+  if (type === 'drone') {
+    const grid = frame % 2 === 0 ? DRONE_FRAME_0 : DRONE_FRAME_1;
+    return getSprite(
+      `enemy_drone_${frame % 2}`,
+      grid,
+      { C: '#90e0ef', Y: '#ffd166', D: '#2b2d42', R: '#ff4d6d' },
+      scale,
+      flipX
+    );
+  }
+  if (type === 'knight') {
+    const grid = frame % 2 === 0 ? KNIGHT_FRAME_0 : KNIGHT_FRAME_1;
+    return getSprite(
+      `enemy_knight_${frame % 2}`,
+      grid,
+      { R: '#e63946', G: '#8d99ae', L: '#edf2f4', D: '#2b2d42', B: '#4361ee', Y: '#ffd166' },
+      scale,
+      flipX
+    );
+  }
+  if (type === 'ninja_bot') {
+    const grid = frame % 2 === 0 ? NINJA_FRAME_0 : NINJA_FRAME_1;
+    return getSprite(
+      `enemy_ninja_bot_${frame % 2}`,
+      grid,
+      { D: '#1f2438', R: '#e63946', S: '#f4c7a1', E: '#4cc9f0', Y: '#ffd166' },
       scale,
       flipX
     );

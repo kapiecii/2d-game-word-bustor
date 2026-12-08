@@ -708,7 +708,12 @@ export class Game {
       }
     } else if (mission.type === 'dodge_shots') {
       for (const enemy of this.enemies) {
-        if (!enemy.alive && enemy.type === 'turret' && enemy.startX >= areaMinX && enemy.startX <= areaMaxX) {
+        if (
+          !enemy.alive &&
+          ['turret', 'drone', 'ninja_bot'].includes(enemy.type) &&
+          enemy.startX >= areaMinX &&
+          enemy.startX <= areaMaxX
+        ) {
           enemy.respawn();
           this.spawnBurst(enemy.x + enemy.w / 2, enemy.y + enemy.h / 2, '#4cc9f0', 8);
         }
