@@ -11,11 +11,15 @@ export class Bullet {
     this.isPlayer = isPlayer;
     this.charged = charged;
     this.hyper = hyper;
-    this.style = options.style || 'normal'; // 'normal' | 'laser' | 'wave' | 'bounce' | 'boomerang' | 'homing' | 'fireball' | 'rainbow'
+    this.style = options.style || 'normal';
     this.piercing = Boolean(options.piercing || charged);
     this.wavePhase = options.wavePhase || 0;
+    this.owner = options.owner || null;
+    this.cardSuit = options.cardSuit || '♠';
     this.initialDir = Math.sign(vx) || 1;
     this.reversed = false;
+    this.yoyoPhase = 0; // 0: out, 1: sleep, 2: return
+    this.yoyoSleepTimer = 0.22;
     this.age = 0;
 
     if (this.style === 'laser') {
@@ -41,6 +45,15 @@ export class Bullet {
       this.h = 14;
     } else if (this.style === 'soccer') {
       this.w = 20;
+      this.h = 20;
+    } else if (this.style === 'yoyo') {
+      this.w = 20;
+      this.h = 20;
+    } else if (this.style === 'rubik') {
+      this.w = 22;
+      this.h = 22;
+    } else if (this.style === 'cards') {
+      this.w = 16;
       this.h = 20;
     } else if (this.style === 'fireball') {
       this.w = 20;
@@ -141,6 +154,43 @@ export class Bullet {
       if (this.y + this.h >= CONFIG.GROUND_Y) {
         this.y = CONFIG.GROUND_Y - this.h;
         this.vy = -440;
+      }
+    } else if (this.style === 'yoyo') {
+      const anchorX = this.owner ? this.owner.x + this.owner.w / 2 : this.x;
+      const anchorY = this.owner ? this.owner.y + 22 : this.baseY;
+      if (this.yoyoPhase === 0) {
+        this.x += this.vx * dt;
+        this.y += (anchorY - this.h / 2 - this.y) * Math.min(1, dt * 6);
+        if (Math.abs(this.x - anchorX) >= 270 || this.age >= 0.42) {
+          this.yoyoPhase = 1;
+        }
+      } else if (this.yoyoPhase === 1) {
+        this.yoyoSleepTimer -= dt;
+        this.y = anchorY - this.h / 2 + Math.sin(this.age * 28) * 3;
+        if (this.yoyoSleepTimer <= 0) {
+          this.yoyoPhase = 2;
+          this.reversed = true;
+          this.hitIds.clear(); // Allow double-hit on snap-back!
+        }
+      } else {
+        const dx = anchorX - (this.x + this.w / 2);
+        const dy = anchorY - (this.y + this.h / 2);
+        const dist = Math.hypot(dx, dy);
+        if (dist < 24) {
+          this.alive = false;
+        } else {
+          const retSpeed = 760;
+          this.x += (dx / dist) * retSpeed * dt;
+          this.y += (dy / dist) * retSpeed * dt;
+        }
+      }
+    } else if (this.style === 'rubik') {
+      this.x += this.vx * dt;
+      this.vy += 820 * dt;
+      this.y += this.vy * dt;
+      if (this.y + this.h >= CONFIG.GROUND_Y) {
+        this.y = CONFIG.GROUND_Y - this.h;
+        this.vy = -340;
       }
     } else {
       this.x += this.vx * dt;
@@ -309,6 +359,87 @@ export class Bullet {
         ctx.fillRect(-2, r - 4, 4, 3);
         ctx.fillRect(-r + 1, -2, 3, 4);
         ctx.fillRect(r - 4, -2, 3, 4);
+        ctx.restore();
+      } else if (this.style === 'yoyo') {
+        const cx = sx + this.w / 2;
+        const cy = sy + this.h / 2;
+        // String attached to hero's hand
+        if (this.owner) {
+          const hx = Math.floor(this.owner.x + this.owner.w / 2 - cameraX);
+          const hy = Math.floor(this.owner.y + 22);
+          ctx.save();
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(hx, hy);
+          ctx.lineTo(cx, cy);
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(this.age * 24 * this.initialDir);
+        ctx.fillStyle = '#e63946';
+        ctx.beginPath();
+        ctx.arc(0, 0, this.w / 2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        // Inner golden ring & star cross
+        ctx.fillStyle = '#ffd166';
+        ctx.beginPath();
+        ctx.arc(0, 0, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(-7, -1, 14, 2);
+        ctx.fillRect(-1, -7, 2, 14);
+        ctx.restore();
+      } else if (this.style === 'rubik') {
+        const cx = sx + this.w / 2;
+        const cy = sy + this.h / 2;
+        const size = this.w;
+        const half = size / 2;
+        const cell = size / 3;
+        const colors = [
+          '#e63946', '#ffd166', '#2ec4b6',
+          '#3a86ff', '#ffffff', '#ff8c2b',
+          '#45d17a', '#e63946', '#ffd166',
+        ];
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(this.age * 10 * this.initialDir);
+        ctx.fillStyle = '#111626';
+        ctx.fillRect(-half - 1, -half - 1, size + 2, size + 2);
+        for (let row = 0; row < 3; row++) {
+          for (let col = 0; col < 3; col++) {
+            ctx.fillStyle = colors[row * 3 + col];
+            ctx.fillRect(
+              -half + col * cell + 1,
+              -half + row * cell + 1,
+              cell - 2,
+              cell - 2
+            );
+          }
+        }
+        ctx.restore();
+      } else if (this.style === 'cards') {
+        const cx = sx + this.w / 2;
+        const cy = sy + this.h / 2;
+        const isRed = this.cardSuit === '♥' || this.cardSuit === '♦';
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(this.age * 18 * this.initialDir);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(-7, -9, 14, 18);
+        ctx.strokeStyle = '#1a1f36';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(-7, -9, 14, 18);
+        ctx.fillStyle = isRed ? '#e63946' : '#1a1f36';
+        ctx.font = 'bold 12px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(this.cardSuit, 0, 1);
         ctx.restore();
       } else if (this.style === 'wave') {
         ctx.fillStyle = '#f15bb5';

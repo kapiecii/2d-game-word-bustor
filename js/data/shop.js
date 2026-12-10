@@ -1,7 +1,7 @@
 // Shop catalog: Weapons (attack abilities) and Fashion (suit colors & accessories)
 
 export const SHOP_ITEMS = [
-  // --- Weapons (9 total) ---
+  // --- Weapons (22 total) ---
   {
     id: 'weapon_normal',
     category: 'weapon',
@@ -210,6 +210,39 @@ export const SHOP_ITEMS = [
     price: 30,
     badgeColor: '#2ec4b6',
     icon: '⚽',
+  },
+  {
+    id: 'weapon_yoyo',
+    category: 'weapon',
+    slot: 'weapon',
+    name: 'Super Yo-Yo',
+    jp: '糸でつながって戻ってくる貫通ヨーヨー！',
+    desc: 'Spinning piercing yo-yo snaps back (2 dmg)!',
+    price: 35,
+    badgeColor: '#e63946',
+    icon: '🪀',
+  },
+  {
+    id: 'weapon_cards',
+    category: 'weapon',
+    slot: 'weapon',
+    name: 'Magic Cards',
+    jp: 'マジシャンのように3方向へ飛ぶトランプ！',
+    desc: '3-way spinning playing cards fan throw!',
+    price: 40,
+    badgeColor: '#ff4d6d',
+    icon: '🃏',
+  },
+  {
+    id: 'weapon_rubik',
+    category: 'weapon',
+    slot: 'weapon',
+    name: "Rubik's Cube",
+    jp: '回転しながら跳ねる高威力3ダメージのルービックキューブ！',
+    desc: 'Bouncing colorful 3x3 puzzle cube (3 dmg)!',
+    price: 45,
+    badgeColor: '#3a86ff',
+    icon: '🧩',
   },
 
   // --- Fashion: Suits (8 total) ---

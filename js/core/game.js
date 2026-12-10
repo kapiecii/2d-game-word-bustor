@@ -240,7 +240,7 @@ export class Game {
     const maxBullets =
       weapon === 'weapon_nova'
         ? 15
-        : weapon === 'weapon_spread' || weapon === 'weapon_shuriken'
+        : weapon === 'weapon_spread' || weapon === 'weapon_shuriken' || weapon === 'weapon_cards'
         ? 9
         : weapon === 'weapon_twin' || weapon === 'weapon_wave'
         ? 6
@@ -248,7 +248,7 @@ export class Game {
         ? 5
         : weapon === 'weapon_paper_plane'
         ? 4
-        : weapon === 'weapon_homing' || weapon === 'weapon_thunder'
+        : weapon === 'weapon_homing' || weapon === 'weapon_thunder' || weapon === 'weapon_yoyo'
         ? 2
         : CONFIG.MAX_PLAYER_BULLETS;
 
@@ -385,6 +385,36 @@ export class Game {
           style: 'soccer',
           damage: 2,
           life: 3.0,
+        })
+      );
+    } else if (weapon === 'weapon_yoyo') {
+      this.bullets.push(
+        new Bullet(bx, by - 4, this.player.facing * 640, 0, true, false, false, {
+          style: 'yoyo',
+          piercing: true,
+          damage: 2,
+          life: 1.8,
+          owner: this.player,
+        })
+      );
+    } else if (weapon === 'weapon_cards') {
+      const suits = ['♠', '♥', '♦'];
+      [-95, 0, 95].forEach((vy, i) => {
+        this.bullets.push(
+          new Bullet(bx, by - 4, this.player.facing * 720, vy, true, false, false, {
+            style: 'cards',
+            damage: 1,
+            life: 1.8,
+            cardSuit: suits[i],
+          })
+        );
+      });
+    } else if (weapon === 'weapon_rubik') {
+      this.bullets.push(
+        new Bullet(bx, by - 6, this.player.facing * 430, -190, true, false, false, {
+          style: 'rubik',
+          damage: 3,
+          life: 2.6,
         })
       );
     } else if (weapon === 'weapon_wave') {
